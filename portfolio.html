@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lin — Portfolio</title>
+<meta name="description" content="Lin's portfolio: photography, film, interactive work and data journalism.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="rough" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".015" numOctaves="1" seed="3"/><feDisplacementMap in="SourceGraphic" scale="4" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="deckle" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence baseFrequency=".045" numOctaves="4" seed="8"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
+
+<nav class="nav">
+  <div class="nav-l">
+    <a class="back-home" href="index.html">← Home</a>
+    <a href="#top">Lin / Portfolio</a>
+  </div>
+  <div class="nav-r">
+    <a href="#index">Index</a>
+    <button id="th" type="button" title="Switch paper / dark mode">◐ Dark</button>
+  </div>
+  <i class="bar"></i>
+</nav>
+
+<!-- ───────── 00 OPENING + 01 PHOTOGRAPHY + INDEX（统一聚光灯背景，底部自然渐隐无接缝） ───────── -->
+<section class="wall opening" id="top" data-sec="Photography">
+  <div class="wall-in">
+    <header class="open-head">
+      <h1>Lin</h1>
+      <p class="sub">Portfolio — Photography / Experimental &amp; Narrative Film / Data Journalism</p>
+    </header>
+
+    <div id="photos" class="photo-block">
+      <hgroup class="hd"><b class="no">01</b><p>Original Photography · 2023–2026</p><h2>Photography</h2></hgroup>
+      <p class="lead"><strong>Personal photography works captured by Lin.</strong> <span id="cnt">0</span> frames archived · Move cursor to illuminate.</p>
+
+      <div class="gal-box collapsed" id="galBox">
+        <div class="hang zoom framed" id="hang"></div>
+        <div class="gal-fade"></div>
+      </div>
+      <div class="gal-ctrl">
+        <button type="button" id="galTog">Expand All 40 Frames ↓</button>
+      </div>
+    </div>
+
+    <div class="idx-wrap" id="index">
+      <div class="idx-head"><h3>Index — Selected Works</h3><span>01 — 07</span></div>
+      <nav class="idx stg">
+        <a href="#photos"><b>01</b><span>Photography</span><em>Original Gallery</em><i></i></a>
+        <a href="#metaera"><b>02</b><span>Metaera</span><em>Experimental Film</em><i></i></a>
+        <a href="#films"><b>03</b><span>Once Deeply Loved / Can We Talk</span><em>Narrative Films</em><i></i></a>
+        <a href="#chanel"><b>04</b><span>Explore CHANEL</span><em>Video Series</em><i></i></a>
+        <a href="#cailun"><b>05</b><span>Cai Lun Makes Paper</span><em>Film</em><i></i></a>
+        <a href="#gugong"><b>06</b><span>Palace Museum: Floating Light</span><em>Data Journalism</em><i></i></a>
+        <a href="#jianshi"><b>07</b><span>Stop Watching Me</span><em>Data Journalism</em><i></i></a>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 02 METAERA ───────── -->
+<section class="scene long" id="metaera" data-sec="Metaera">
+  <div class="stage">
+    <div class="side">
+      <hgroup class="hd"><b class="no">02</b><p>Experimental Film · 2022</p><h2>Metaera</h2></hgroup>
+      <p class="intro-sub">Personal project processed with TouchDesigner interactive visuals — tracing wireless earphones across four chapters.</p>
+      <ol class="chap">
+        <li><b>01 · Circulation</b><p>Earphone technology keeps advancing, yet forms that once looked outdated return as “upgrades” to feed the ear’s physical appetite.</p></li>
+        <li><b>02 · Stimulation</b><p>Visualising how the ear hears through simulated Ambient and Active Noise Cancelling modes as a mediator between real and virtual life.</p></li>
+        <li><b>03 · Immersion</b><p>Drawing on in-depth interviews, 3D surround sound meets humanistic footage to explore social scenes shaped by earphones.</p></li>
+        <li><b>04 · Revolution</b><p>Beyond the world of earphones lies a far more colourful reality.</p></li>
+      </ol>
+    </div>
+    <div class="ruler"><i></i></div>
+    <figure class="screen sk" style="--r:3/4"><div class="vp"><div class="slot" data-src="assets/metaera/long.jpg|assets/metaera/long.png"><span class="ph">assets/metaera/long.jpg<br>(long image)</span></div></div></figure>
+  </div>
+</section>
+
+<!-- ───────── 03 NARRATIVE FILMS（交互切换展映台：左片单右海报原比例呈现） ───────── -->
+<section class="sec cinema-sec" id="films" data-sec="Narrative Films">
+  <hgroup class="hd rv"><b class="no">03</b><p>Short Films · 曾经深爱 / 我想和你聊会儿</p><h2>Narrative Films</h2></hgroup>
+
+  <div class="cinema">
+    <div class="reel-list">
+      <article class="reel-item on" data-idx="0">
+        <div class="reel-title">
+          <span class="r-no">REEL A</span>
+          <h3>Once Deeply Loved</h3>
+          <span class="r-meta">2021 · Romance</span>
+        </div>
+        <p class="quote">Two people drift apart. Each learns to stand alone.</p>
+        <p class="r-desc">Sweet in their student days, a young couple slowly drifts apart — too busy to talk, too tired to hold on. Heartbroken, each learns to be alone, to face life bravely and to work toward a self worth being.</p>
+        <dl class="meta"><dt>Role</dt><dd>Cinematography · Editing</dd></dl>
+      </article>
+
+      <article class="reel-item" data-idx="1">
+        <div class="reel-title">
+          <span class="r-no">REEL B</span>
+          <h3>Can We Talk for a While</h3>
+          <span class="r-meta">Narrative Short</span>
+        </div>
+        <p class="quote">One phone call. One second chance.</p>
+        <p class="r-desc">Su Dong has just graduated with little to show for it: years of drifting, a trail of rejected applications. Then a phone call with Aunt Li turns his life around — a quiet story of a young man growing up alongside the city that took him in.</p>
+        <dl class="meta"><dt>Role</dt><dd>Director · Post-production · Editing</dd></dl>
+      </article>
+    </div>
+
+    <div class="reel-stage">
+      <div class="reel-view on" data-idx="0">
+        <figure class="slot sk" style="--r:16/9" data-src="assets/zengjing/poster.jpg|assets/zengjing/poster.png"><span>assets/zengjing/poster.jpg</span></figure>
+      </div>
+      <div class="reel-view" data-idx="1">
+        <figure class="slot sk" style="--r:2/3" data-src="assets/liaoliao/poster.jpg|assets/liaoliao/poster.png"><span>assets/liaoliao/poster.jpg</span></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 04 EXPLORE CHANEL ───────── -->
+<section class="scene hs" id="chanel" data-sec="CHANEL">
+  <div class="stage">
+    <div class="track">
+      <div class="intro">
+        <figure class="slot logo" style="--r:3/1" data-src="assets/chanel/logo.png|assets/chanel/logo.jpg|assets/chanel/logo.webp"><span>assets/chanel/logo.png</span></figure>
+        <hgroup class="hd"><b class="no">04</b><p>Video Series · 2023</p><h2>Explore CHANEL</h2></hgroup>
+        <p>Episode one of <em>BrandTalk</em>, bridging luxury heritage and accessible streetwear to advocate rational consumption. Featuring an Adobe Animate opening alongside archival runway films and documentaries.</p>
+        <dl class="meta"><dt>Series</dt><dd>BrandTalk · Episode 1</dd><dt>Role</dt><dd>Post-production · Copywriting &amp; planning</dd></dl>
+        <p class="hint">Keep scrolling →</p>
+      </div>
+      <div class="seq" data-seq="assets/chanel/{n}" data-cls="slot shot" data-min="4" data-r="16/10"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 05 CAI LUN MAKES PAPER ───────── -->
+<section class="scene e" id="cailun" data-sec="Cai Lun">
+  <div class="stage">
+    <div class="side">
+      <hgroup class="hd"><b class="no">05</b><p>Film · 2018 · 蔡伦造纸</p><h2>Cai Lun Makes Paper</h2></hgroup>
+      <p>In the Eastern Han dynasty, Cai Lun refined papermaking through repeated experiments, making paper accessible worldwide. Shot on green screen and dubbed in English to share Chinese heritage globally.</p>
+      <dl class="meta"><dt>Year</dt><dd>2018</dd><dt>Role</dt><dd>Director</dd></dl>
+      <button class="tog" type="button">Ink ⇄ Original</button>
+    </div>
+    <div class="sheets" data-stack>
+      <div class="seq" data-seq="assets/cailun/{n}" data-cls="slot sheet" data-min="5" data-r="16/10"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── 06 PALACE MUSEUM: FLOATING LIGHT ───────── -->
+<section class="scene long seamless-long" id="gugong" data-sec="Floating Light">
+  <div class="stage">
+    <div class="side">
+      <hgroup class="hd"><b class="no">06</b><p>Interactive Data Journalism · 2021 · 故宫·浮光</p><h2>Palace Museum: Floating Light</h2></hgroup>
+      <p>An interactive data-driven long-scroll narrative tracing the architectural light, seasonal shifts, and historical memory of the Forbidden City.</p>
+      <dl class="meta"><dt>Year</dt><dd>2021</dd><dt>Format</dt><dd>Interactive data journalism</dd></dl>
+    </div>
+    <div class="ruler"><i></i></div>
+    <figure class="screen borderless" style="--r:9/18"><div class="vp"><div class="slot" data-src="assets/gugong/long.jpg|assets/gugong/long.png|assets/gugong/mobile.jpg|assets/gugong/mobile.png"><span class="ph">assets/gugong/long.jpg<br>(long scroll image)</span></div></div></figure>
+  </div>
+</section>
+
+<!-- ───────── 07 STOP WATCHING ME ───────── -->
+<section class="scene g" id="jianshi" data-sec="Stop Watching Me">
+  <div class="stage">
+    <hgroup class="hd"><b class="no">07</b><p>Data Journalism · 别在监视我了</p><h2>Stop Watching Me</h2><p class="ex">An interactive data journalism feature investigating personal data leaks, app permissions, and everyday algorithmic surveillance.</p></hgroup>
+    <div class="embed">
+      <span class="ph">Put the web package in assets/surveillance/ (with index.html)</span>
+      <iframe title="Stop Watching Me" data-lazy="assets/surveillance/index.html" allow="fullscreen; autoplay; camera; microphone"></iframe>
+    </div>
+    <button class="go" type="button">Click to enter · Interact</button>
+    <div class="live-ui"><button type="button" class="out">Exit ✕</button><button type="button" class="fs">Fullscreen ⤢</button></div>
+  </div>
+</section>
+
+<footer class="sec ft">
+  <h2 class="big rv">Thanks</h2>
+  <div class="ft-actions rv">
+    <a class="mail-link" href="mailto:wangl25@m.fudan.edu.cn">wangl25@m.fudan.edu.cn</a>
+    <button type="button" class="ft-btn" id="cpMail" data-mail="wangl25@m.fudan.edu.cn">Copy Email</button>
+    <a class="ft-btn" href="index.html">← Back to Profile</a>
+  </div>
+  <p class="ft-copy rv">© 2026 Lin Wang</p>
+</footer>
+
+<nav class="rail" id="rail" aria-label="Sections"></nav>
+<div class="lb" hidden><button class="x" aria-label="Close">×</button><button data-d="-1" aria-label="Previous">←</button><img alt=""><button data-d="1" aria-label="Next">→</button><span></span></div>
+<script src="js/main.js"></script>
+</body>
+</html>
