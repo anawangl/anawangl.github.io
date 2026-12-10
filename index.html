@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lin Wang (Ana) — Academic Homepage &amp; Portfolio</title>
+  <meta name="description" content="Lin Wang (Ana) — PhD Candidate at Fudan University. Academic profile, publications, photography, film, and interactive data journalism." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="mode-academic">
+
+  <!-- 6-Fold Drafting Booklet Loader (Shown on entering Portfolio view) -->
+  <div class="loader" id="loader" hidden role="status" aria-live="polite" aria-label="Loading portfolio">
+    <i class="ld-half top"></i><i class="ld-half bot"></i>
+    <i class="ld-seam"><b id="ldBar"></b></i>
+    <div class="ld-ui">
+      <header class="ld-head">
+        <span>Lin Wang — Portfolio</span>
+        <span>Sheet 00 // Developing</span>
+      </header>
+      <div class="ld-mid">
+        <svg class="ld-strip" id="ldStrip" viewBox="0 0 900 330" aria-hidden="true"></svg>
+      </div>
+      <footer class="ld-foot2">
+        <div class="ld-big" aria-hidden="true"><span id="ldNum">00</span><small>%</small></div>
+        <div class="ld-side">
+          <span id="ldReadout">FOLD 82° · 0/0 PLATES</span>
+          <span id="ldStat">Developing · Archive</span>
+          <button type="button" class="ld-skip" id="ldSkip">Enter →</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- SVG Paper Deckle Filter for Cai Lun Heritage Reel -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="deckle" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence baseFrequency=".045" numOctaves="4" seed="8"/>
+      <feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <!-- Unified Sticky Top Navigation: Two Primary Views (Academic vs. Portfolio) -->
+  <header class="site-nav" id="siteNav">
+    <div class="site-nav-in">
+      <div class="view-tabs" role="tablist" aria-label="Primary Sections">
+        <button type="button" class="view-tab active" id="tabAcademic" role="tab" aria-selected="true" data-view="academic">
+          <span class="tab-roman">I</span>Academic Profile
+        </button>
+        <button type="button" class="view-tab" id="tabPortfolio" role="tab" aria-selected="false" data-view="portfolio">
+          <span class="tab-roman">II</span>Creative Portfolio
+        </button>
+      </div>
+
+      <div class="nav-right-ac">
+        <span class="active-indicator" id="currentSectionLabel">Overview</span>
+      </div>
+
+      <div class="nav-right-pf">
+        <a href="#index" class="pf-nav-link">Index</a>
+        <button id="th" type="button" class="pf-th-btn" title="Switch paper / dark mode">◐ Dark</button>
+      </div>
+    </div>
+    <i class="bar" id="pfProgressBar"></i>
+  </header>
+
+  <!-- =====================================================================
+       VIEW 1: ACADEMIC PROFILE (Right-side scrolling margin index preserved)
+       ===================================================================== -->
+  <main id="academicView" class="academic-shell">
+    <div class="running-bar">
+      <span>SCIENCE COMMUNICATION / COMPUTATIONAL COMMUNICATION / AI AND MEDIA</span>
+      <span class="right-meta">Fudan University · Academic Homepage</span>
+    </div>
+
+    <aside class="margin-index" id="marginIndex" aria-label="Section Indicator">
+      <a href="#education" data-target="education"><span class="m-roman">I</span>Education</a>
+      <a href="#publications" data-target="publications"><span class="m-roman">II</span>Publications</a>
+      <a href="#conferences" data-target="conferences"><span class="m-roman">III</span>Conferences</a>
+      <a href="#projects" data-target="projects"><span class="m-roman">IV</span>Projects</a>
+      <a href="#copyright" data-target="copyright"><span class="m-roman">V</span>Copyright</a>
+      <a href="#industry" data-target="industry"><span class="m-roman">VI</span>Experience</a>
+      <a href="#beyond" data-target="beyond"><span class="m-roman">VII</span>Beyond</a>
+    </aside>
+
+    <div class="hero-plate" id="overview">
+      <div>
+        <div class="hero-name-line">
+          <h1 class="hero-title-en">Lin Wang (Ana)</h1>
+        </div>
+        <div class="hero-affiliation">School of Journalism, Fudan University</div>
+        <div class="hero-meta-row">
+          <button type="button" class="email-pill" id="acCopyEmail" data-mail="wangl25@m.fudan.edu.cn">
+            <span>📫 wangl25@m.fudan.edu.cn</span>
+            <span class="copy-hint">Copy</span>
+          </button>
+        </div>
+        <div class="hero-research-line">
+          Researching in 🔬 science communication, 💻 computational communication, 🤖 AI and media.
+        </div>
+        <p class="hero-bio">
+          Thank you for visiting my site! I am currently a PhD candidate at the School of Journalism, Fudan University. I integrate computational methods with communication theory to examine how science, technology, and AI are represented in global media ecosystems, as well as how audiences perceive and interact with algorithmic and AI-generated information. My current work focuses on the international media construction of S&amp;T image and GABM of AI cognition.
+        </p>
+      </div>
+
+      <div class="specimen-frame">
+        <div class="fig-caption-top">Fig. 1 · Portrait Study</div>
+        <div class="pop-portrait-stage">
+          <svg class="pop-backdrop-svg" viewBox="0 0 292 356" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="popDots" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
+                <circle cx="3" cy="3" r="1.4" fill="#46637F" fill-opacity="0.22" />
+              </pattern>
+              <pattern id="popDiagonal" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="10" stroke="#D97B54" stroke-width="1.3" stroke-opacity="0.25" />
+              </pattern>
+            </defs>
+            <line x1="14" y1="16" x2="278" y2="16" stroke="#B8C7D4" stroke-width="1" />
+            <line x1="14" y1="16" x2="14" y2="356" stroke="#B8C7D4" stroke-width="1" />
+            <line x1="278" y1="16" x2="278" y2="356" stroke="#B8C7D4" stroke-width="1" stroke-dasharray="3 3" />
+            <g class="anim-disc">
+              <circle cx="180" cy="126" r="82" fill="#E8926B" fill-opacity="0.24" />
+              <circle cx="180" cy="126" r="82" fill="none" stroke="#D97B54" stroke-width="1" stroke-opacity="0.5" />
+            </g>
+            <g class="anim-rect">
+              <rect x="26" y="60" width="140" height="202" fill="url(#popDots)" />
+              <rect x="26" y="60" width="140" height="202" fill="none" stroke="#46637F" stroke-width="1" stroke-opacity="0.4" />
+            </g>
+            <g class="anim-wedge">
+              <polygon points="190,212 268,174 268,304 190,328" fill="#E3B95F" fill-opacity="0.22" />
+              <polygon points="190,212 268,174 268,304 190,328" fill="url(#popDiagonal)" />
+            </g>
+            <g class="anim-arcs">
+              <path d="M 20 256 A 148 148 0 0 1 264 94" fill="none" stroke="#46637F" stroke-width="1.1" />
+              <path d="M 38 296 A 164 164 0 0 1 274 138" fill="none" stroke="#46637F" stroke-width="0.8" stroke-dasharray="4 4" />
+            </g>
+          </svg>
+          <img src="./assets/portrait.webp" alt="Lin Wang (Ana)" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./assets/portrait.png'}" />
+          <svg class="pop-foreground-lines" viewBox="0 0 292 356" xmlns="http://www.w3.org/2000/svg">
+            <g class="anim-crosshair" stroke="#46637F" stroke-width="1" opacity="0.72">
+              <line x1="256" y1="34" x2="270" y2="34" />
+              <line x1="263" y1="27" x2="263" y2="41" />
+              <circle cx="263" cy="34" r="4.5" fill="none" />
+            </g>
+            <text x="22" y="344" font-family="Inter, sans-serif" font-size="8.5" font-weight="600" letter-spacing="1.2" fill="#46637F">PLATE I // CUTOUT</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="methods-strip" aria-label="Research Methods, Tools, and Languages">
+      <div class="methods-col">
+        <div class="methods-label">Research Methods</div>
+        <div class="methods-text">
+          <span class="m-item">Experiments</span><span class="methods-divider">·</span><span class="m-item">GABM</span><span class="methods-divider">·</span><span class="m-item">LLM-Assisted Text Analysis</span><span class="methods-divider">·</span><span class="m-item">SEM</span><span class="methods-divider">·</span><span class="m-item">Social Network Analysis</span><span class="methods-divider">·</span><span class="m-item">QCA &amp; NCA</span><span class="methods-divider">·</span><span class="m-item">Grounded Theory</span>
+        </div>
+      </div>
+      <div class="methods-col">
+        <div class="methods-label">Tools &amp; Software</div>
+        <div class="methods-text">
+          <span class="m-item">Python</span><span class="methods-divider">·</span><span class="m-item">Stata</span><span class="methods-divider">·</span><span class="m-item">UCINET</span><span class="methods-divider">·</span><span class="m-item">GIS</span><span class="methods-divider">·</span><span class="m-item">RPA</span><span class="methods-divider">·</span><span class="m-item">Adobe Creative Suite (Pr, Ae, Ps, Au)</span>
+        </div>
+      </div>
+      <div class="methods-col">
+        <div class="methods-label">Languages</div>
+        <div class="methods-text">
+          <span class="m-item">Mandarin (Native)</span><span class="methods-divider">·</span><span class="m-item">English (Fluent)</span><span class="methods-divider">·</span><span class="m-item">Japanese (Basic)</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="ac-sec" id="education" data-title="I · Education">
+      <div class="section-header">
+        <span class="section-roman">I</span>
+        <h2 class="section-title-main">Education</h2>
+      </div>
+      <div class="logo-entry-list">
+        <div class="logo-entry">
+          <div class="inst-logo-clean"><img src="./assets/fudan-logo.webp" alt="Fudan University Logo" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./assets/fudan-logo.png'}" /></div>
+          <div>
+            <div class="entry-head-row">
+              <span class="entry-org">Fudan University | Shanghai, China</span>
+              <span class="entry-loc-date">Expected 2029</span>
+            </div>
+            <div class="entry-role-line">Ph.D. Candidate in Journalism and Communication</div>
+            <div class="entry-detail-line">Honors: Doctoral Academic Excellence Scholarship</div>
+          </div>
+        </div>
+        <div class="logo-entry">
+          <div class="inst-logo-clean"><img src="./assets/usst-logo.webp" alt="USST Logo" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./assets/usst-logo.png'}" /></div>
+          <div>
+            <div class="entry-head-row">
+              <span class="entry-org">University of Shanghai for Science and Technology | Shanghai, China</span>
+              <span class="entry-loc-date">Mar. 2025</span>
+            </div>
+            <div class="entry-role-line">M.A. in Journalism and Communication · GPA: 4.07/4.50 (Top 5%)</div>
+            <div class="entry-detail-line">Honors: <span class="tooltip-badge" data-tooltip="Note: Highest national honor for graduate students">National Scholarship</span>, Shanghai Outstanding Graduate</div>
+          </div>
+        </div>
+        <div class="logo-entry">
+          <div class="inst-logo-clean"><img src="./assets/usst-logo.webp" alt="USST Logo" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./assets/usst-logo.png'}" /></div>
+          <div>
+            <div class="entry-head-row">
+              <span class="entry-org">University of Shanghai for Science and Technology | Shanghai, China</span>
+              <span class="entry-loc-date">Jun. 2022</span>
+            </div>
+            <div class="entry-role-line">B.A. in Communication · GPA: 4.07/4.50 (Top 5%)</div>
+            <div class="entry-detail-line">Honors &amp; Leadership: National Scholarship; Student Assistant to the Dean, School of Communication and Art Design; University Outstanding Graduation Project Award for the experimental short film <em>Metaear</em></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ac-sec" id="publications" data-title="II · Publications">
+      <div class="section-header">
+        <span class="section-roman">II</span>
+        <h2 class="section-title-main">Publications</h2>
+        <span class="section-hint">Click to expand abstract</span>
+      </div>
+      <div class="collapsible-list">
+        <article class="collapsible-card">
+          <div class="card-title-row">
+            <h3 class="pub-title">When seeing is not believing: self-efficacy and cynicism in the era of intelligent media</h3>
+            <span class="toggle-pill"><span class="chevron">▶</span> Abstract</span>
+          </div>
+          <div class="pub-meta"><em>Humanities &amp; Social Sciences Communications</em>, Feb. 2025 | SSCI (Q1) · 18 Citations</div>
+          <div class="abstract-drawer">Focusing on internal psychological defenses and risk-assessment blind spots triggered by deepfake imagery, this study employs controlled experiments (N=1,826; Study 1: n=691, Study 2: n=1,135) while ruling out third-person effect interference. It reveals how failed technical verification erodes users' AI self-efficacy and induces "reality apathy." Within an interaction framework of news relevance and perceived risk, audiences maintain high vigilance toward high-risk reports, yet are more prone to cognitive slackness, skepticism, and cynicism in low-risk contexts—particularly high-relevance, low-risk news—leading them to abandon source verification.</div>
+        </article>
+        <article class="collapsible-card">
+          <div class="card-title-row">
+            <h3 class="pub-title">What If AI Deceives You? Audience Cognition, Attitude, and Behavioral Consequences Toward News Authenticity</h3>
+            <span class="toggle-pill"><span class="chevron">▶</span> Abstract</span>
+          </div>
+          <div class="pub-meta"><em>News and Writing</em>, Issue 3, 2025 | <span class="tooltip-badge" data-tooltip="Note: CSSCI (Chinese Social Sciences Citation Index) represents the top-tier peer-reviewed social science journals in China.">CSSCI</span> (IF: 6.506) · 21 Citations</div>
+          <div class="abstract-drawer">Using online controlled experiments, this study tracks audiences' external behavioral trajectories following verification setbacks and examines the mediating role of news authenticity fatigue in civic participation. When multi-source verification frustrates user confidence, high-relevance news significantly intensifies authenticity fatigue, splitting downstream behavior into "active avoidance" and "blind participation." Driven by fatigue, a subset of users compresses the deliberative "exposure–verification–participation" pathway into a verification-free "exposure–participation" mode, exhibiting lower responsibility and cooperation in public discussion and accelerating the erosion of public discourse by neo-yellow journalism.</div>
+        </article>
+        <article class="collapsible-card">
+          <div class="card-title-row">
+            <h3 class="pub-title">Liminal Switching and Choice: Privacy Calculus and Expression of Avatars from the Perspective of Technical Bidirectional Affordances</h3>
+            <span class="toggle-pill"><span class="chevron">▶</span> Abstract</span>
+          </div>
+          <div class="pub-meta"><em>Journalism and Communication Review</em>, Issue 6, 2024 (Cover Article) | <span class="tooltip-badge" data-tooltip="Note: CSSCI (Chinese Social Sciences Citation Index) represents the top-tier peer-reviewed social science journals in China.">CSSCI</span> (IF: 4.933) · 11 Citations</div>
+          <div class="abstract-drawer">Using grounded theory, this study investigates how users manage privacy and self-expression through avatars under bidirectional affordances. It shows that avatar customization unfolds across a "perception–calculation–adjustment" privacy calculus shaped by spatiotemporal contexts, allowing users to leverage system modules and "(human–machine)–(machine–human)" mediated communication to keep information control bounded, produce a mosaic-like unidirectional identification pattern, achieve dynamic balanced disclosure, and build new context theaters for self-presentation that expand self-cognition.</div>
+        </article>
+        <article class="collapsible-card">
+          <div class="card-title-row">
+            <h3 class="pub-title">The Impact of Cultural Intelligence and New Media Exposure on Consumer Ethnocentrism in Cultural Consumption</h3>
+            <span class="toggle-pill"><span class="chevron">▶</span> Abstract</span>
+          </div>
+          <div class="pub-meta"><em>Journal of Guangxi Normal University (Philosophy and Social Sciences Edition)</em>, Issue 1, 2026 | <span class="tooltip-badge" data-tooltip="Note: CSSCI (Chinese Social Sciences Citation Index) represents the top-tier peer-reviewed social science journals in China.">CSSCI</span> (IF: 5.028)</div>
+          <div class="abstract-drawer">Based on a cross-national survey of 1,060 cultural consumers across 43 countries—including Malaysia, Vietnam, and Indonesia—this study uses Structural Equation Modeling (SEM) to examine how Cultural Intelligence (CQ) and media exposure shape cultural consumer ethnocentrism. Challenging the conventional "halo effect" in cross-cultural communication, the study demonstrates that while cross-cultural consumption follows a progressive "respect–understanding–identification" pathway, overcoming cultural barriers to reach genuine identification remains difficult. Rather than shifting foundational attitudes, higher CQ sharpens cross-cultural comparison and reinforces attachment to one's home culture, fostering consumer ethnocentrism—a dynamic further amplified by social media exposure compared to traditional print media.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="ac-sec" id="conferences" data-title="III · Conferences &amp; Programs">
+      <div class="section-header">
+        <span class="section-roman">III</span>
+        <h2 class="section-title-main">Conferences &amp; Academic Programs</h2>
+        <span class="section-hint">Click to expand abstract</span>
+      </div>
+      <div class="collapsible-list">
+        <article class="collapsible-card">
+          <div class="conf-card-grid">
+            <div class="conf-logo-wrap"><img src="./assets/ica2026-logo.webp" alt="ICA 2026 Cape Town Logo" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./assets/ica2026-logo.png'}" /></div>
+            <div>
+              <div class="card-title-row">
+                <h3 class="pub-title">Imagining China from the Sidelines: Bystander Countries as Discursive Bridges in Global Media Imaginaries</h3>
+                <span class="toggle-pill"><span class="chevron">▶</span> Abstract</span>
+              </div>
+              <div class="pub-meta">76th Annual International Communication Association Conference (ICA 2026) | Public Diplomacy Interest Group (High-Density Session)</div>
+            </div>
+          </div>
+          <div class="abstract-drawer">Combining GDELT data covering 193 countries (2015–2024) with panel fixed-effects models, this study introduces the concept of discourse bridge centrality to investigate how uninvolved bystander countries construct media imaginaries of China through their structural positions in global discourse networks. The results reveal a U-shaped relationship between discourse bridge centrality and media tone, exposing structural asymmetries in global communication and challenging conventional public diplomacy strategies that prioritize visibility over connectivity.</div>
+        </article>
+        <article class="collapsible-card">
+          <div class="conf-card-grid">
+            <div class="conf-logo-wrap"><img src="./assets/iamcr2026-logo.webp" alt="IAMCR 2026 Galway Logo" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./assets/iamcr2026-logo.png'}" /></div>
+            <div>
+              <div class="card-title-row">
+                <h3 class="pub-title">"Being a Responsible Netizen": Bystanders' Negotiated Practices within the Superposition of Cyberbullying Governance</h3>
+                <span class="toggle-pill"><span class="chevron">▶</span> Abstract</span>
+              </div>
+              <div class="pub-meta">International Association for Media and Communication Research Conference (IAMCR 2026)</div>
+            </div>
+          </div>
+          <div class="abstract-drawer">Integrating moral considerations with the Social Identity Model of Deindividuation Effects (SIDE), this study examines cyberbullying bystander intervention as a socio-technical behavior using data from 524 social media users, demonstrating how online social support, contextual moral disengagement, and platform affordances jointly shape intervention willingness.</div>
+        </article>
+        <article class="collapsible-card">
+          <div class="card-title-row">
+            <h3 class="pub-title">The 2nd Fudan University Graduate Flagship International Summer School: "China and the World in a Changing Landscape and New Order"</h3>
+            <span class="toggle-pill"><span class="chevron">▶</span> Details</span>
+          </div>
+          <div class="pub-meta">School of International Relations and Public Affairs, Fudan University</div>
+          <div class="abstract-drawer">Participated in the international summer program themed "Global Debt and the Future of Human Development," and was awarded a Third-Class Scholarship for the seminar paper "Audience Sentiment Evolution in the Global South during the Overseas Expansion of Chinese Cultural Consumption: A GDELT-Based Analysis."</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="ac-sec" id="projects" data-title="IV · Participated Research Projects">
+      <div class="section-header">
+        <span class="section-roman">IV</span>
+        <h2 class="section-title-main">Participated Research Projects</h2>
+        <span class="section-hint">Click to expand role &amp; methods</span>
+      </div>
+      <div class="collapsible-list">
+        <article class="collapsible-card">
+          <div class="card-title-row">
+            <h3 class="pub-title">Intelligent Monitoring and Precision Governance of Major China-Related Ideological Risks Based on Social Graph Algorithms</h3>
+            <span class="toggle-pill"><span class="chevron">▶</span> Details</span>
+          </div>
+          <div class="pub-meta">Major Project of the Scientific Research and Innovation Program of the Shanghai Municipal Education Commission | Mar. 2025 – May 2025</div>
+          <div class="abstract-drawer">Led empirical data modeling and authored six chapters (140,000 words) of the project book. Examined over 20 million GDELT news records across a decade by integrating VAR time-series analysis, GIS spatial density estimation, fixed-effects models, PCA, and computational narratology to uncover global discursive flows.</div>
+        </article>
+        <article class="collapsible-card">
+          <div class="card-title-row">
+            <h3 class="pub-title">Intelligent Public Opinion Guidance Mechanism Based on AI Social Knowledge Graphs</h3>
+            <span class="toggle-pill"><span class="chevron">▶</span> Details</span>
+          </div>
+          <div class="pub-meta">Major Project of the Ministry of Education</div>
+          <div class="abstract-drawer">Conducted large-scale computational analysis of 22.29 million international event records to map global public opinion structures, stance shifts, and sentiment trajectories around China-related issues.</div>
+        </article>
+        <article class="collapsible-card">
+          <div class="card-title-row">
+            <h3 class="pub-title">High-Quality Development of Educational Publishing in the New Era</h3>
+            <span class="toggle-pill"><span class="chevron">▶</span> Details</span>
+          </div>
+          <div class="pub-meta">Major Project of Philosophy and Social Sciences Research, Ministry of Education</div>
+          <div class="abstract-drawer">Applied Social Network Analysis (SNA) to corporate annual reports, branding texts, and media coverage to assess the international competitiveness and global network structures of leading publishing institutions.</div>
+        </article>
+        <article class="collapsible-card">
+          <div class="card-title-row">
+            <h3 class="pub-title">Supply-Demand Mismatch and Platform Collaboration Mechanisms for Chinese Publishing Going Global under the Belt and Road Initiative</h3>
+            <span class="toggle-pill"><span class="chevron">▶</span> Details</span>
+          </div>
+          <div class="pub-meta">National Social Science Fund of China (No. 19BXW02)</div>
+          <div class="abstract-drawer">Contributed to database construction, expert interviews, report drafting, and project administration for studying cross-border platform collaboration in Chinese publishing.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="ac-sec" id="copyright" data-title="V · Software Copyright">
+      <div class="section-header">
+        <span class="section-roman">V</span>
+        <h2 class="section-title-main">Software Copyright</h2>
+        <span class="section-hint">Click card to expand note</span>
+      </div>
+      <div class="copyright-sketch-box">
+        <img src="./assets/ar-copyright-sketch.webp" alt="AR-Interactive Expandable Gift Box Packaging Schematic" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./assets/ar-copyright-sketch.png'}" />
+        <div class="sketch-caption">
+          <span>Fig. 2 · Scan-to-AR Interactive Expandable Gift Box Schematic</span>
+          <span>Reg. No.: 2023SR1659949</span>
+        </div>
+      </div>
+      <article class="collapsible-card">
+        <div class="card-title-row">
+          <h3 class="pub-title">Software Copyright: AR-Interactive Expandable Gift Box Packaging</h3>
+          <span class="toggle-pill"><span class="chevron">▶</span> System Note</span>
+        </div>
+        <div class="abstract-drawer">Integrating Augmented Reality (AR) with sustainable packaging design, this system pairs minimalist, eco-friendly physical gift boxes with interactive virtual extensions. By scanning the package, users unlock 3D expandable animations, customized greetings, and cultural storytelling in digital space—eliminating excessive physical printing and multi-layered materials while preserving rich ceremonial and interactive experiences.</div>
+      </article>
+    </section>
+
+    <section class="ac-sec" id="industry" data-title="VI · Industry Experience">
+      <div class="section-header">
+        <span class="section-roman">VI</span>
+        <h2 class="section-title-main">Industry Experience</h2>
+      </div>
+      <div class="logo-entry-list">
+        <div class="logo-entry">
+          <div class="inst-logo-clean"><img src="./assets/lvmh-logo.webp" alt="LVMH Fashion Group Logo" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./assets/lvmh-logo.png'}" /></div>
+          <div>
+            <div class="entry-head-row">
+              <span class="entry-org">E-Commerce Intern, CELINE (LVMH Fashion Group)</span>
+              <span class="entry-loc-date">Apr. 2024 – Sept. 2024</span>
+            </div>
+            <p class="entry-detail-line">Conducted weekly sales, traffic, and user-behavior analytics across 4,000+ SKUs on three digital retail channels. Managed the omnichannel Notify Me module (18% of total PV; 26K peak weekly users), leveraging PowerBI metrics and out-of-stock recommendation matching to sell out 70+ SPUs and support monthly conversion rates of 2.39% (website) and 0.68% (WeChat Mini Program). Also led competitive benchmarking across 20 luxury brands, multi-city ARPU user profiling, and data-informed UX optimization for 2,000+ localized product listings.</p>
+          </div>
+        </div>
+        <div class="logo-entry">
+          <div class="inst-logo-clean"><img src="./assets/dyson-logo.webp" alt="Dyson Logo" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='./assets/dyson-logo.png'}" /></div>
+          <div>
+            <div class="entry-head-row">
+              <span class="entry-org">Human Resources Intern, Dyson (Shanghai)</span>
+              <span class="entry-loc-date">Oct. 2019 – May 2020</span>
+            </div>
+            <p class="entry-detail-line">Managed employee benefit databases for 3,000+ staff and audited company-wide intern payroll records with zero errors. Co-authored the Dyson Greater China 2020 Payroll Calendar and coordinated campus recruitment and onboarding workflows across 12 internal departments.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ac-sec" id="beyond" data-title="VII · Beyond Research">
+      <div class="section-header">
+        <span class="section-roman">VII</span>
+        <h2 class="section-title-main">Beyond Research</h2>
+      </div>
+      <p class="beyond-box"><strong>Interests:</strong> 📸Photography, 🎥vlog editing (with 🎼custom R&amp;B beats), 💃🏻contemporary dance dramas, 🏊🏻swimming, ☕coffee and 🖥️vibe coding (building interactive web experiments and lightweight tools with AI).</p>
+      <div class="portfolio-portal">
+        <div>
+          <strong>Creative Works &amp; Interactive Portfolio</strong>
+          <span>Explore the photography gallery, experimental &amp; narrative films, and interactive data journalism.</span>
+        </div>
+        <button type="button" class="portal-btn" data-switch-view="portfolio">Open Portfolio Exhibition →</button>
+      </div>
+    </section>
+
+    <div class="closing-epigraph">
+      <p>“Size up the world before you size up your choice.”</p>
+    </div>
+
+    <footer class="running-bar running-footer">
+      <span>LIN WANG (ANA)</span>
+      <span>SCHOOL OF JOURNALISM, FUDAN UNIVERSITY</span>
+    </footer>
+  </main>
+
+  <!-- =====================================================================
+       VIEW 2: CREATIVE PORTFOLIO (Sub-page switched via top navigation)
+       ===================================================================== -->
+  <div id="portfolioView" class="portfolio-shell" hidden>
+    <section class="wall opening" id="top" data-sec="Photography">
+      <div class="wall-in">
+        <header class="landing-hero">
+          <div class="lh-top">
+            <div>
+              <span class="sheet-kicker">DRAFTING SHEET // 2018 — 2026</span>
+              <h1>Lin</h1>
+            </div>
+            <div class="lh-side">
+              <p class="sub">Portfolio — Photography / Experimental &amp; Narrative Film / Video Series / Data Journalism</p>
+              <div class="quick-jump">
+                <a href="#photos">01 Gallery ↓</a>
+                <a href="#index">02 Blueprint Index ↓</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="pencil-wave-stage" aria-hidden="true">
+            <canvas id="waveCv"></canvas>
+            <div class="wave-ruler">
+              <span>FIG. 00 // GRAPHITE &amp; TERRACOTTA HARMONIC STUDY</span>
+              <span>MOVE CURSOR TO MODULATE</span>
+            </div>
+          </div>
+        </header>
+
+        <div id="photos" class="photo-block">
+          <hgroup class="hd"><b class="no">01</b><p>Original Photography · 2023–2026</p><h2>Photography</h2></hgroup>
+          <p class="lead"><strong>Personal photography works captured by Lin.</strong> <span id="cnt">0</span> frames archived · Move cursor to illuminate.</p>
+
+          <div class="gal-box collapsed" id="galBox">
+            <div class="hang zoom framed" id="hang"></div>
+            <div class="gal-fade"></div>
+          </div>
+          <div class="gal-ctrl">
+            <button type="button" id="galTog">Expand All 40 Frames ↓</button>
+          </div>
+        </div>
+
+        <div class="idx-wrap" id="index">
+          <div class="idx-head">
+            <h3>Index — Selected Works</h3>
+            <span class="idx-live" id="idxLive">HOVER ITEM TO INSPECT PLATE · 01 — 03</span>
+          </div>
+          <nav class="idx stg">
+            <a href="#photos" data-note="PLATE 01 · 40 ARCHIVAL FRAMES · 2023–2026"><b>01</b><span>Photography</span><em>Original Gallery</em><i></i></a>
+            <a href="#metaear" data-note="PLATE 02 · TOUCHDESIGNER AUDIO-VISUAL · 2022"><b>02</b><span>Metaear</span><em>Experimental Film</em><i></i></a>
+            <a href="#shelf" data-note="PLATE 03 · PLATE ARCHIVE · 6 WORKS &amp; LIVE INTERACTIVE · 2018–2024"><b>03</b><span>Film, Data &amp; Interactive Archive</span><em>Accordion &amp; Plates</em><i></i></a>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene long" id="metaear" data-sec="Metaear">
+      <div class="stage">
+        <div class="side">
+          <hgroup class="hd"><b class="no">02</b><p>Experimental Film · 2022</p><h2>Metaear</h2></hgroup>
+          <p class="intro-sub">Personal project processed with TouchDesigner interactive visuals — tracing wireless earphones across four chapters.</p>
+          <ol class="chap">
+            <li><b>01 · Circulation</b><p>Earphone technology keeps advancing, yet forms that once looked outdated return as “upgrades” to feed the ear’s physical appetite.</p></li>
+            <li><b>02 · Stimulation</b><p>Visualising how the ear hears through simulated Ambient and Active Noise Cancelling modes as a mediator between real and virtual life.</p></li>
+            <li><b>03 · Immersion</b><p>Drawing on in-depth interviews, 3D surround sound meets humanistic footage to explore social scenes shaped by earphones.</p></li>
+            <li><b>04 · Revolution</b><p>Beyond the world of earphones lies a far more colourful reality.</p></li>
+          </ol>
+        </div>
+        <div class="ruler"><i></i></div>
+        <figure class="screen draft-plate" style="--r:3/4">
+          <div class="vp"><div class="slot" data-src="assets/metaera/long.webp|assets/metaera/long.jpg|assets/metaera/long.png"><span class="ph">assets/metaera/long.webp<br>(long image)</span></div></div>
+          <figcaption class="plate-tag">PLATE 02 // METAEAR VISUAL SCROLL</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="ring-sec" id="shelf" data-sec="Archive" aria-label="3D Zine Ring Archive">
+      <div class="pl-top">
+        <hgroup class="hd rv"><b class="no">03</b><p>Film, Video &amp; Data Archive · 2018–2023</p><h2>Plate Archive</h2></hgroup>
+        <div class="ring-controls">
+          <button type="button" id="ringTopView" title="Toggle full spread of the folded booklet">Spread View</button>
+          <span id="plCnt">01 / 06</span>
+          <button type="button" id="plPrev" aria-label="Previous plate">←</button>
+          <button type="button" id="plNext" aria-label="Next plate">→</button>
+        </div>
+      </div>
+
+      <div class="ring-stage-wrap" id="ringStageWrap" tabindex="0" aria-label="Folding zine booklet">
+        <canvas class="zine-three-cv" id="zineThreeCanvas"></canvas>
+        <div class="ring-labels" id="ringLabels" aria-hidden="true"></div>
+      </div>
+
+      <div class="lep-foot">
+        <div class="lep-caption" id="lepCaption">
+          <b id="lepNo">01</b>
+          <strong id="lepTitle">Once Deeply Loved</strong>
+          <em id="lepMeta">2021 · CINEMATOGRAPHY · EDITING</em>
+        </div>
+        <div class="pl-bar"><i id="plBar"></i></div>
+        <span class="vhs-hint">Drag or swipe sideways to turn pages · ← → keys · drag up/down to tilt · click the front page to open</span>
+      </div>
+    </section>
+
+    <footer class="sec ft">
+      <h2 class="big rv">Thanks</h2>
+      <div class="ft-actions rv">
+        <a class="mail-link" href="mailto:wangl25@m.fudan.edu.cn">wangl25@m.fudan.edu.cn</a>
+        <button type="button" class="ft-btn" id="cpMail" data-mail="wangl25@m.fudan.edu.cn">Copy Email</button>
+        <button type="button" class="ft-btn" data-switch-view="academic">← Back to Academic Profile</button>
+      </div>
+      <p class="ft-copy rv">© 2026 Lin Wang</p>
+    </footer>
+
+    <nav class="rail" id="rail" aria-label="Sections"></nav>
+  </div>
+
+  <!-- Portfolio Detail Modal & Lightbox -->
+  <div class="vhs-detail" id="vhsDetail" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="vd-card" id="vdCard">
+      <div class="vd-bar">
+        <button type="button" id="vdClose">CLOSE / ✕</button>
+        <span class="vd-kicker" id="vdKicker">PLATE 03 // ARCHIVE</span>
+        <span>2018 — 2023</span>
+      </div>
+      <div class="vd-grid" id="vdGrid">
+        <div class="vd-info">
+          <div class="vd-mask"><span class="vd-sub" id="vdSub">2021 · NARRATIVE FILM</span></div>
+          <div class="vd-mask"><h2 class="vd-title" id="vdTitle">Once Deeply Loved</h2></div>
+          <div class="vd-mask"><p class="vd-meta" id="vdMeta">ROLE · CINEMATOGRAPHY &amp; EDITING</p></div>
+          <div class="vd-mask"><p class="vd-syn" id="vdSyn"></p></div>
+          <div class="vd-mask" id="vdExtraCtrl"></div>
+        </div>
+        <div class="vd-media" id="vdMedia"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lb" hidden>
+    <button class="x" aria-label="Close">×</button>
+    <button data-d="-1" aria-label="Previous">←</button>
+    <img alt="">
+    <button data-d="1" aria-label="Next">→</button>
+    <span></span>
+  </div>
+  <canvas class="draft-cursor-cv" id="draftCursorCv" aria-hidden="true"></canvas>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
