@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Stop Watching Me · Data Journalism Feature</title>
+  <style>
+    :root{--bg:#11161d;--card:#181f29;--line:#2a3444;--txt:#dce4ee;--muted:#8c99ad;--acc:#e8b84b;--hl:#ff7a45}
+    *{box-sizing:border-box;margin:0}
+    body{background:var(--bg);color:var(--txt);font:400 16px/1.8 -apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;padding:48px 24px 84px}
+    .wrap{max-width:860px;margin:0 auto}
+    .hero-block{text-align:left;margin-bottom:44px;padding-bottom:32px;border-bottom:1px solid var(--line)}
+    .hero-block img{max-width:340px;width:100%;height:auto;border-radius:6px;margin-bottom:12px;display:block}
+    .caption{color:var(--muted);font-size:13px;line-height:1.6}
+    .lead-box{background:var(--card);border-left:3px solid var(--acc);padding:20px 24px;border-radius:0 8px 8px 0;margin-bottom:36px}
+    .lead-box p{color:#eef3fa;font-size:17px;margin:0}
+    h2{font-size:22px;font-weight:700;letter-spacing:.01em;margin:48px 0 18px;padding-left:14px;border-left:4px solid var(--acc);color:#fff}
+    p{margin-bottom:18px;color:var(--txt)}
+    .hl{color:#ffd27d;background:rgba(232,184,75,.14);padding:1px 6px;border-radius:4px;font-weight:500}
+    .perm-list{display:grid;gap:12px;margin:20px 0 28px}
+    .perm-item{background:var(--card);border:1px solid var(--line);padding:14px 18px;border-radius:8px;font-size:15px}
+    .perm-item strong{color:var(--acc);display:block;margin-bottom:4px}
+    .case-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;margin:24px 0 36px;text-align:center}
+    .gavel-btn{background:none;border:1px solid var(--line);border-radius:50%;width:76px;height:76px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:.3s;margin-bottom:10px}
+    .gavel-btn:hover{border-color:var(--acc);transform:scale(1.06);background:rgba(232,184,75,.08)}
+    .gavel-btn img{width:42px;height:42px}
+    #guobing{display:none;margin-top:18px;padding-top:18px;border-top:1px dashed var(--line);text-align:left;color:#cfd8e6;font-size:15px;line-height:1.8}
+    #guobing.open{display:block;animation:fade .4s ease}
+    @keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+    .media-box{margin:28px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;text-align:center}
+    .media-box img{max-width:100%;height:auto;border-radius:6px;display:block;margin:0 auto}
+    .media-box iframe{width:100%;border:0;border-radius:6px;background:var(--bg)}
+    .note{margin-top:12px;font-size:13px;color:var(--muted);text-align:left;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .note img{display:inline-block;width:15px;height:15px;margin:0}
+    .quote-note{border-left:2px solid var(--line);padding-left:14px;color:var(--muted);font-size:14px;margin:16px 0 24px}
+    footer{margin-top:56px;padding-top:32px;border-top:1px solid var(--line);text-align:left}
+    footer img{max-width:480px;width:100%;height:auto;margin:0 0 16px;display:block;border-radius:6px}
+    .team{color:var(--muted);font-size:14px;letter-spacing:.03em}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero-block">
+    <img src="开头图片.png" alt="Data Breach Word Cloud">
+    <p class="caption">Word Cloud Source: Compromised Information Types in Data Breach Incidents (2018–2020)</p>
+  </header>
+
+  <div class="lead-box">
+    <p>Have you ever chatted about a product only to see identical ads pop up on your phone moments later? Do not mistake this for convenience—your personal data is already being harvested and exposed.</p>
+  </div>
+
+  <h2>What Is a Data Breach?</h2>
+  <p>A data breach is a security violation in which sensitive, protected, or confidential data is copied, transmitted, viewed, stolen, or used by an unauthorized party.</p>
+  <p>Breached records take many forms, spanning financial details, medical histories, personally identifiable information (PII), trade secrets, intellectual property, and even biometric identifiers. While public awareness is growing, many users still overlook the silent erosion of their digital privacy.</p>
+
+  <h2>China's First Facial Recognition Lawsuit</h2>
+  <div class="case-box">
+    <button class="gavel-btn" id="click1" type="button" title="Click the gavel to read case details">
+      <img src="法槌.png" alt="Gavel Icon">
+    </button>
+    <p class="caption" style="margin:0">Click the gavel icon above to expand the case background</p>
+    <div id="guobing">
+      <p style="margin:0">In April 2019, Guo Bing, an associate professor at Zhejiang Sci-Tech University, purchased an annual pass to Hangzhou Safari Park and registered his fingerprint for entry. When the park later switched to mandatory facial recognition and refused a refund, Guo sued the operator over unilateral biometric collection. The landmark litigation sparked nationwide debate: while facial recognition streamlines mobile payments, airport security, and smart access, unchecked collection of immutable biometric data poses irreversible privacy risks.</p>
+    </div>
+  </div>
+
+  <p>Rapid advances in data analytics have brought undeniable convenience, yet pervasive tracking renders personal profiles increasingly transparent. In an era of covert background harvesting, individuals can rarely tell whether their data has been captured, who holds it, or how it will be monetized.</p>
+
+  <h2>Overreach of Mobile App Permissions</h2>
+  <p>As smartphones anchor daily life, mobile operators aggressively compete for user telemetry. According to the <em>Survey Report on Personal Information Leakage via Mobile Apps</em> by the China Consumers Association, over 80% of respondents reported experiencing personal data leaks.</p>
+  <div class="media-box">
+    <img src="消费者协会.png" alt="China Consumers Association App Data Leak Survey">
+  </div>
+
+  <p>Five consecutive enforcement notices issued by the Ministry of Industry and Information Technology (MIIT) highlight widespread compliance violations across major mobile applications:</p>
+  <div class="media-box">
+    <iframe name="MIIT" src="MIIT.html" height="540" onload="this.height=this.contentWindow.document.body.scrollHeight+24"></iframe>
+    <div class="note">Tip: Switch to <img src="bar.png" alt="bar"> mode for a clearer comparison, adjust the X and Y axes to cross-examine violations, and shade by App Category.</div>
+  </div>
+
+  <p>Most flagged apps engaged in unauthorized collection and misuse of personal data, particularly utility tools, e-commerce platforms, and education apps offering <span class="hl">value-added services</span>. Three sensitive permissions stand out as primary tracking vectors:</p>
+  <div class="perm-list">
+    <div class="perm-item"><strong>Read Device Identifiers (IMEI / ID)</strong>Acts as a permanent digital fingerprint for your handset, enabling cross-platform user tracking.</div>
+    <div class="perm-item"><strong>Read Precise Location</strong>Continuously logs daily movement trajectories and residential boundaries to profile user whereabouts.</div>
+    <div class="perm-item"><strong>Read Installed Application List</strong>Infers behavioral habits and consumer preferences for targeted profiling while monitoring competitor apps.</div>
+  </div>
+
+  <h2>Breach Cost &amp; Containment Lifecycle</h2>
+  <p>According to IBM Security research, the faster an organization identifies and contains a data breach, the lower the resulting financial and reputational damage. <em>Mean Time to Identify (MTTI)</em> measures how long it takes to detect an incident, while <em>Mean Time to Contain (MTTC)</em> measures the time required to resolve the breach and restore secure operations.</p>
+  <div class="media-box">
+    <img src="各行业发现并控制数据泄漏的平均时间图片.png" alt="Mean Time to Identify and Contain Data Breaches by Industry">
+  </div>
+  <p>Healthcare consistently incurs the highest breach costs and requires the longest containment cycles among all sectors. Under identical conditions, compromised medical records carry far graver personal consequences than ordinary commercial data.</p>
+
+  <h2>Domestic Breach Incidents &amp; Attribution Flows</h2>
+  <p>We compiled officially verified and police-reported data breach incidents across China between 2018 and 2020:</p>
+  <div class="media-box">
+    <iframe name="DomesticIssues" src="DomesticIssues.html" height="650" onload="this.height=this.contentWindow.document.body.scrollHeight+24"></iframe>
+  </div>
+
+  <p>Data breaches cut across sectors, driven by distinct structural vulnerabilities:</p>
+  <div class="media-box">
+    <iframe name="Sankey" src="Sankey.html" height="600" onload="this.height=this.contentWindow.document.body.scrollHeight+24"></iframe>
+  </div>
+  <p><span class="hl">Internet and related services remain the hardest-hit sector.</span> Attribution flows reveal four primary drivers behind domestic incidents: cyberattacks, unauthorized collection, illegal data trafficking, and insider leaks—underscoring urgent gaps in encryption and internal access governance.</p>
+
+  <h2>Legal Boundaries &amp; Digital Autonomy</h2>
+  <p>Public scrutiny triggered by China's first facial recognition lawsuit has accelerated efforts to define clear legal boundaries for data collection.</p>
+  <div class="quote-note">These boundaries operate on two levels: technical governance (how data is collected, stored, purged, and safeguarded) and contextual legitimacy (when biometric or personal data may—or must not—be requested).</div>
+  <p>Embracing intelligent technologies requires parallel institutional guardrails. <span class="hl">On October 13, 2020, the draft Personal Information Protection Law (PIPL) was formally submitted to the Standing Committee of the National People's Congress</span>, establishing enforceable corporate accountability and legal remedies for individuals.</p>
+  <p>Safeguarding digital privacy remains an ongoing endeavor. Only when statutory accountability is rigorously enforced—giving citizens clear legal recourse against invasive tracking—can a life free from invisible surveillance become reality.</p>
+
+  <footer>
+    <img src="最后的图_画板 1.png" alt="Summary Infographic">
+    <p class="team">Team: Lin Wang, Jiayi Yang, Shiyi Wang, Mengyan Yang</p>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('click1').addEventListener('click', function () {
+    document.getElementById('guobing').classList.toggle('open');
+  });
+</script>
+</body>
+</html>
