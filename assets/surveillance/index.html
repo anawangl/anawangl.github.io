@@ -1,0 +1,1289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Stop Watching Me · Interactive Data Journalism Feature</title>
+  <style>
+    :root{
+      --bg:#11161d;
+      --card:rgba(24,32,43,.84);
+      --line:rgba(220,228,238,.12);
+      --line-strong:rgba(220,228,238,.24);
+      --txt:#dce4ee;
+      --muted:#8c99ad;
+      --acc:#e8b84b;
+      --hl:#ff7a45;
+      --teal:#4ecdc4;
+      --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+      --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Roboto,sans-serif;
+      --ease:cubic-bezier(.2,.8,.2,1);
+    }
+    *{box-sizing:border-box;margin:0}
+    html{scroll-behavior:smooth;scroll-padding-top:64px}
+    body{
+      background:
+        radial-gradient(640px circle at var(--mx,50%) var(--my,18%),rgba(232,184,75,.055),transparent 68%),
+        linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px) 0 0/44px 44px,
+        linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px) 0 0/44px 44px,
+        var(--bg);
+      color:var(--txt);
+      font:400 15.5px/1.78 var(--sans);
+      -webkit-font-smoothing:antialiased;
+      overflow-x:hidden;
+    }
+
+    /* Fixed Subtle Ambient Three.js Telemetry Field */
+    #ambientThreeCv{
+      position:fixed;inset:0;width:100%;height:100%;
+      pointer-events:none;z-index:0;display:block;opacity:.65;
+    }
+
+    /* Sticky Top Telemetry Bar & Reading Progress */
+    .top-rail{
+      position:sticky;top:0;z-index:50;
+      background:rgba(17,22,29,.88);
+      backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--line);
+    }
+    .top-rail-in{
+      max-width:900px;margin:0 auto;padding:9px 22px;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+    }
+    .rail-id{
+      font:600 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;
+      color:var(--acc);white-space:nowrap;display:inline-flex;align-items:center;gap:7px;
+    }
+    .rail-id i{
+      width:6px;height:6px;border-radius:50%;background:var(--hl);
+      box-shadow:0 0 0 0 rgba(255,122,69,.7);animation:pulseDot 2.2s infinite;
+    }
+    @keyframes pulseDot{
+      0%{box-shadow:0 0 0 0 rgba(255,122,69,.65)}
+      70%{box-shadow:0 0 0 7px rgba(255,122,69,0)}
+      100%{box-shadow:0 0 0 0 rgba(255,122,69,0)}
+    }
+    .chap-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+    .chap-nav::-webkit-scrollbar{display:none}
+    .chap-nav a{
+      text-decoration:none;font:500 10.5px/1 var(--mono);letter-spacing:.06em;
+      color:var(--muted);padding:5px 9px;border-radius:4px;white-space:nowrap;
+      transition:color .2s,background-color .2s;
+    }
+    .chap-nav a:hover{color:#fff;background:rgba(255,255,255,.05)}
+    .chap-nav a.on{color:#11161d;background:var(--acc);font-weight:700}
+    .read-bar{
+      height:2px;width:100%;background:linear-gradient(90deg,var(--acc),var(--hl));
+      transform-origin:0 50%;transform:scaleX(var(--rp,0));
+    }
+
+    .wrap{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:34px 22px 76px}
+
+    /* Editorial Masthead & 3D Interactive Compromised Data Explorer */
+    .hero-block{margin-bottom:36px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+    .kicker-row{
+      display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+      font:600 11px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc);
+      margin-bottom:12px;
+    }
+    .kicker-row span:last-child{color:var(--muted);font-weight:500}
+    .hero-masthead{
+      display:grid;grid-template-columns:.88fr 1.12fr;gap:26px;align-items:center;
+      margin-bottom:22px;
+    }
+    .hero-wc{display:flex;flex-direction:column;align-items:center;text-align:center}
+    .hero-wc img{
+      max-width:310px;width:100%;height:auto;display:block;
+      filter:drop-shadow(0 8px 22px rgba(0,0,0,.45));
+    }
+    .hero-wc figcaption{
+      margin-top:6px;font-size:11px;line-height:1.45;color:var(--muted);max-width:34ch;
+    }
+    .hero-copy{text-align:left}
+    h1{
+      font-size:clamp(30px,4.8vw,44px);font-weight:800;letter-spacing:-.025em;line-height:1.14;
+      color:#fff;margin-bottom:12px;min-height:1.18em;cursor:pointer;
+    }
+    .type-cursor{
+      display:inline-block;color:var(--acc);font-family:var(--mono);font-weight:700;
+      margin-left:2px;animation:cursorBlink .85s steps(1,end) infinite;
+    }
+    @keyframes cursorBlink{
+      0%,49%{opacity:1}
+      50%,100%{opacity:0}
+    }
+    .hero-sub{color:var(--muted);font-size:15px;max-width:54ch;margin:0}
+
+    .field-panel{
+      background:linear-gradient(180deg,rgba(24,32,43,.84),rgba(18,24,33,.9));
+      border:1px solid var(--line);border-radius:10px;padding:18px 20px;
+      backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    }
+    .field-top{
+      display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+      padding-bottom:12px;margin-bottom:12px;border-bottom:1px dashed var(--line);
+    }
+    .field-title{font:600 11px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--txt)}
+    .mask-btn{
+      background:rgba(232,184,75,.1);border:1px solid rgba(232,184,75,.45);color:var(--acc);
+      font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+      padding:6px 11px;border-radius:5px;cursor:pointer;transition:.2s;
+    }
+    .mask-btn:hover{background:var(--acc);color:#11161d}
+    .mask-btn.masked{border-color:rgba(78,205,196,.55);color:var(--teal);background:rgba(78,205,196,.12)}
+
+    /* Three.js Interactive 3D Exposure Topology Stage */
+    .hero-three-stage{
+      position:relative;width:100%;height:245px;margin-bottom:14px;
+      border-radius:8px;overflow:hidden;cursor:grab;touch-action:pan-y;
+      background:radial-gradient(circle at 50% 50%,rgba(232,184,75,.06),rgba(11,15,21,.55) 75%);
+      border:1px solid rgba(220,228,238,.07);
+    }
+    .hero-three-stage.grab{cursor:grabbing}
+    #heroThreeCv{width:100%;height:100%;display:block}
+    .three-hud-tl,.three-hud-br{
+      position:absolute;font:600 9.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+      color:var(--muted);pointer-events:none;
+    }
+    .three-hud-tl{left:12px;top:10px;color:var(--acc);opacity:.85}
+    .three-hud-br{right:12px;bottom:10px;opacity:.72}
+
+    .node-cloud{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+    .d-node{
+      background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--txt);
+      font:500 12.5px/1.2 var(--sans);padding:7px 12px;border-radius:99px;cursor:pointer;
+      display:inline-flex;align-items:center;gap:7px;transition:all .22s var(--ease);
+    }
+    .d-node b{font:700 10px var(--mono);color:var(--muted)}
+    .d-node:hover{border-color:var(--acc);transform:translateY(-1px)}
+    .d-node.on{background:rgba(232,184,75,.15);border-color:var(--acc);color:#fff}
+    .d-node.on b{color:var(--acc)}
+    .d-node[data-sev="critical"].on{background:rgba(255,122,69,.18);border-color:var(--hl)}
+    .d-node[data-sev="critical"].on b{color:var(--hl)}
+
+    .node-readout{
+      display:grid;grid-template-columns:1.25fr .85fr;gap:14px;align-items:center;
+      background:rgba(13,18,24,.7);border:1px solid var(--line);border-radius:7px;padding:12px 14px;
+    }
+    .nr-desc strong{display:block;font-size:13.5px;color:#fff;margin-bottom:3px}
+    .nr-desc span{display:block;font-size:12.5px;color:var(--muted);line-height:1.55}
+    .nr-live{
+      border-left:1px dashed var(--line);padding-left:14px;
+      font:500 11px/1.6 var(--mono);color:var(--muted);
+    }
+    .nr-live em{font-style:normal;color:var(--acc);display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+    .nr-live code{color:var(--txt);font-family:var(--mono);font-size:11px}
+
+    .lead-box{
+      background:var(--card);border-left:3px solid var(--acc);
+      padding:18px 22px;border-radius:0 8px 8px 0;margin:28px 0 34px;
+    }
+    .lead-box p{color:#eef3fa;font-size:16px;margin:0}
+
+    h2{
+      font-size:21px;font-weight:700;letter-spacing:.01em;
+      margin:46px 0 16px;padding-left:13px;border-left:3.5px solid var(--acc);color:#fff;
+    }
+    p{margin-bottom:16px;color:var(--txt)}
+    .hl{color:#ffd27d;background:rgba(232,184,75,.14);padding:1px 6px;border-radius:4px;font-weight:500}
+
+    /* Interactive Section 02: Guo Bing Lawsuit Case Dossier & Biometric Risk Comparator */
+    .case-box{
+      background:var(--card);border:1px solid var(--line);border-radius:10px;
+      padding:20px 22px;margin:20px 0 32px;
+    }
+    .case-head{
+      display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    }
+    .gavel-trigger{
+      display:inline-flex;align-items:center;gap:12px;background:rgba(232,184,75,.08);
+      border:1px solid rgba(232,184,75,.45);color:#fff;padding:9px 15px;border-radius:8px;
+      cursor:pointer;font:600 12.5px/1.2 var(--sans);transition:all .25s var(--ease);
+    }
+    .gavel-trigger:hover{background:rgba(232,184,75,.18);border-color:var(--acc)}
+    .gavel-svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.8;transition:transform .35s var(--ease)}
+    .case-box.open .gavel-svg{transform:rotate(-28deg)}
+    .case-badge{font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+    .case-drawer{display:none;margin-top:16px;padding-top:16px;border-top:1px dashed var(--line)}
+    .case-box.open .case-drawer{display:block;animation:fade .35s var(--ease)}
+    @keyframes fade{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+
+    .stage-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+    .st-tab{
+      background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--muted);
+      font:600 11px/1 var(--mono);padding:7px 11px;border-radius:5px;cursor:pointer;transition:.2s;
+    }
+    .st-tab.on{background:var(--acc);border-color:var(--acc);color:#11161d}
+    .stage-copy{font-size:14.5px;color:#cfd8e6;line-height:1.75;margin-bottom:14px}
+
+    .bio-compare{
+      display:grid;grid-template-columns:1fr 1fr;gap:10px;
+      background:rgba(13,18,24,.55);padding:12px;border-radius:7px;border:1px solid var(--line);
+    }
+    .bio-col{padding:8px 10px;border-radius:5px}
+    .bio-col.safe{background:rgba(78,205,196,.06);border-left:2px solid var(--teal)}
+    .bio-col.risk{background:rgba(255,122,69,.07);border-left:2px solid var(--hl)}
+    .bio-col strong{display:block;font:600 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+    .bio-col.safe strong{color:var(--teal)}
+    .bio-col.risk strong{color:var(--hl)}
+    .bio-col span{font-size:12.5px;color:var(--muted);line-height:1.5;display:block}
+
+    /* Interactive Section 03: CCA >80% Survey & App Permission Simulator */
+    .sim-box{
+      background:var(--card);border:1px solid var(--line);border-radius:10px;
+      padding:20px 22px;margin:20px 0 28px;
+    }
+    .stat-banner{
+      display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+      padding-bottom:16px;margin-bottom:16px;border-bottom:1px dashed var(--line);
+    }
+    .big-stat{
+      font:800 36px/1 var(--sans);color:var(--hl);letter-spacing:-.03em;white-space:nowrap;
+    }
+    .big-stat small{display:block;font:600 10.5px/1.3 var(--mono);color:var(--muted);letter-spacing:.06em;margin-top:4px}
+    .stat-meta{flex:1;min-width:220px}
+    .stat-meta strong{display:block;font-size:14px;color:#fff;margin-bottom:3px}
+    .stat-meta span{display:block;font-size:12.5px;color:var(--muted);line-height:1.5}
+    .meter-track{width:100%;height:7px;background:rgba(78,205,196,.22);border-radius:99px;overflow:hidden;margin-top:8px;display:flex}
+    .meter-fill{height:100%;width:82.5%;background:linear-gradient(90deg,var(--acc),var(--hl));border-radius:99px 0 0 99px}
+    .cca-cats{
+      margin-bottom:16px;padding-bottom:14px;border-bottom:1px dashed var(--line);
+    }
+    .cca-cats-head{
+      display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;
+      font:600 10.5px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+      margin-bottom:9px;
+    }
+    .cca-cats-head b{color:var(--acc);font-weight:600}
+    .cca-chips{display:flex;flex-wrap:wrap;gap:6px}
+    .cca-chip{
+      font:500 11.5px/1.2 var(--sans);padding:5px 10px;border-radius:5px;
+      background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--txt);
+      display:inline-flex;align-items:center;gap:6px;
+    }
+    .cca-chip em{font:700 10.5px var(--mono);font-style:normal;color:var(--acc)}
+    .cca-chip.top em{color:var(--hl)}
+
+    .perm-sim-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:stretch}
+    .perm-toggles{display:grid;gap:9px}
+    .perm-btn{
+      text-align:left;background:rgba(13,18,24,.6);border:1px solid var(--line);
+      padding:11px 14px;border-radius:8px;cursor:pointer;transition:all .2s;color:var(--txt);
+      display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+    }
+    .perm-btn:hover{border-color:var(--line-strong)}
+    .perm-btn.on{border-color:var(--acc);background:rgba(232,184,75,.09)}
+    .perm-btn strong{color:var(--acc);display:block;font-size:13.5px;margin-bottom:2px}
+    .perm-btn span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block}
+    .sw-pill{
+      font:700 10px/1 var(--mono);padding:4px 8px;border-radius:99px;flex-shrink:0;margin-top:2px;
+      border:1px solid var(--line);color:var(--muted);text-transform:uppercase;
+    }
+    .perm-btn.on .sw-pill{background:var(--acc);border-color:var(--acc);color:#11161d}
+
+    .profile-out{
+      background:rgba(13,18,24,.74);border:1px solid var(--line);border-radius:8px;padding:14px 16px;
+      display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+    }
+    .po-head{font:600 10.5px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+    .po-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+    .po-tag{
+      font:500 11.5px/1.3 var(--sans);padding:4px 9px;border-radius:5px;
+      background:rgba(255,122,69,.16);border:1px solid rgba(255,122,69,.42);color:#ffd8c7;
+    }
+    .po-tag.idle{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--muted)}
+    .po-note{font-size:12.5px;color:var(--muted);line-height:1.55}
+
+    /* Frameless, Full-Width Proportional Embedded Flourish Charts (NO box/border, generous height so chart & controls never overlap) */
+    .embed-clean{
+      width:100%;
+      margin:20px 0 30px;
+      padding:0;
+      border:0;
+      background:transparent;
+    }
+    .embed-clean iframe{
+      width:100%;
+      border:0 !important;
+      outline:none !important;
+      background:transparent !important;
+      display:block;
+      transition:height .35s var(--ease);
+    }
+    .embed-foot{
+      margin-top:8px;
+      display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+      font-size:12px;color:var(--muted);
+    }
+    .note-inline{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .bar-ico{width:14px;height:14px;stroke:var(--acc);fill:none;stroke-width:2;vertical-align:-2px}
+    .size-link{
+      background:none;border:0;padding:2px 0;color:var(--acc);
+      font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+      cursor:pointer;opacity:.85;white-space:nowrap;
+    }
+    .size-link:hover{opacity:1;text-decoration:underline}
+
+    /* Interactive Section 04: 18-Sector Breach Lifecycle Explorer (Exact IBM 2020 Data in Days) */
+    .cycle-box{
+      background:var(--card);border:1px solid var(--line);border-radius:10px;
+      padding:20px 22px;margin:20px 0 26px;
+    }
+    .cycle-head{
+      display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+      padding-bottom:12px;margin-bottom:14px;border-bottom:1px dashed var(--line);
+    }
+    .cycle-legend{display:flex;flex-wrap:wrap;gap:12px;font:600 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+    .cycle-legend span{display:inline-flex;align-items:center;gap:6px}
+    .cycle-legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+    .cycle-sort{
+      background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--acc);
+      font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+      padding:6px 10px;border-radius:5px;cursor:pointer;transition:.2s;
+    }
+    .cycle-sort:hover{border-color:var(--acc)}
+
+    .cycle-summary{
+      background:rgba(13,18,24,.7);border:1px solid var(--line);border-radius:8px;
+      padding:13px 15px;margin-bottom:14px;
+    }
+    .cs-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+    .cs-top strong{font-size:15px;color:#fff}
+    .cs-top code{font:700 11.5px/1 var(--mono);color:var(--acc)}
+    .timeline-bar{
+      display:grid;grid-template-columns:var(--mtti,71.7%) var(--mttc,28.3%);
+      height:30px;border-radius:5px;overflow:hidden;border:1px solid var(--line);margin-bottom:8px;
+      font:700 10.5px/30px var(--mono);letter-spacing:.05em;
+    }
+    .tl-seg{padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all .35s var(--ease)}
+    .tl-mtti{background:rgba(232,184,75,.28);color:#ffe49c;border-right:1px solid rgba(255,255,255,.16)}
+    .tl-mttc{background:rgba(255,122,69,.32);color:#ffcab5;text-align:right}
+    .cycle-detail{font-size:13px;color:var(--muted);line-height:1.55}
+
+    .sector-list{display:grid;gap:5px;max-height:310px;overflow-y:auto;padding-right:4px;scrollbar-width:thin}
+    .sec-row{
+      display:grid;grid-template-columns:116px 1fr 48px;gap:10px;align-items:center;
+      background:rgba(255,255,255,.02);border:1px solid transparent;border-radius:6px;
+      padding:6px 10px;cursor:pointer;text-align:left;color:var(--txt);transition:.18s;
+    }
+    .sec-row:hover{background:rgba(255,255,255,.05);border-color:var(--line)}
+    .sec-row.on{background:rgba(232,184,75,.11);border-color:var(--acc)}
+    .sec-row.avg{border-style:dashed;border-color:rgba(78,205,196,.4)}
+    .sec-name{font:600 12px/1.2 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sec-row.avg .sec-name{color:var(--teal)}
+    .sec-track{height:14px;background:rgba(255,255,255,.04);border-radius:3px;display:flex;overflow:hidden}
+    .sec-b-id{background:rgba(232,184,75,.72);height:100%}
+    .sec-b-ct{background:rgba(255,122,69,.82);height:100%}
+    .sec-tot{font:700 11px/1 var(--mono);text-align:right;color:var(--muted)}
+    .sec-row.on .sec-tot{color:#fff}
+    .cycle-src{margin-top:10px;font:500 11px/1.5 var(--mono);color:var(--muted);opacity:.82}
+
+    .quote-note{
+      border-left:2px solid var(--line-strong);padding-left:14px;
+      color:var(--muted);font-size:14px;margin:16px 0 24px;
+    }
+
+    /* Interactive Footer: PIPL Dual-Layer Governance & Self-Audit */
+    footer{margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+    .audit-box{
+      background:var(--card);border:1px solid var(--line);border-radius:10px;
+      padding:20px 22px;margin-bottom:22px;
+    }
+    .audit-top{
+      display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+      margin-bottom:14px;
+    }
+    .audit-top strong{font:600 11.5px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+    .audit-score{font:700 12px/1 var(--mono);color:var(--teal)}
+    .audit-list{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .audit-item{
+      display:flex;align-items:flex-start;gap:9px;
+      background:rgba(13,18,24,.55);border:1px solid var(--line);border-radius:7px;
+      padding:10px 12px;cursor:pointer;font-size:12.5px;color:var(--txt);line-height:1.45;
+      transition:border-color .2s;
+    }
+    .audit-item:hover{border-color:var(--line-strong)}
+    .audit-item input{accent-color:var(--acc);margin-top:3px;cursor:pointer}
+    .audit-item.done{border-color:rgba(78,205,196,.45);color:#eef7f6}
+
+    .foot-bar{
+      display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+      color:var(--muted);font-size:13px;
+    }
+    .top-btn{
+      background:none;border:1px solid var(--line);color:var(--txt);
+      font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;
+      padding:7px 12px;border-radius:5px;cursor:pointer;transition:.2s;
+    }
+    .top-btn:hover{border-color:var(--acc);color:var(--acc)}
+
+    /* Scroll Reveal */
+    .rv{opacity:0;transform:translateY(14px);transition:opacity .55s var(--ease),transform .55s var(--ease)}
+    .rv.in{opacity:1;transform:none}
+
+    @media(max-width:680px){
+      .wrap{padding:24px 16px 60px}
+      .hero-masthead{grid-template-columns:1fr;gap:14px}
+      .hero-wc img{max-width:250px}
+      .hero-three-stage{height:210px}
+      .node-readout,.bio-compare,.perm-sim-grid,.audit-list{grid-template-columns:1fr}
+      .nr-live{border-left:0;border-top:1px dashed var(--line);padding-left:0;padding-top:10px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      .rv{opacity:1;transform:none;transition:none}
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="ambientThreeCv" aria-hidden="true"></canvas>
+
+<div class="top-rail">
+  <div class="top-rail-in">
+    <span class="rail-id"><i></i>TELEMETRY DOSSIER // 2018–2020</span>
+    <nav class="chap-nav" aria-label="Story Chapters">
+      <a href="#sec-overview" class="on">01 Overview</a>
+      <a href="#sec-lawsuit">02 Lawsuit</a>
+      <a href="#sec-permissions">03 Permissions</a>
+      <a href="#sec-lifecycle">04 Lifecycle</a>
+      <a href="#sec-incidents">05 Incidents</a>
+      <a href="#sec-pipl">06 PIPL</a>
+    </nav>
+  </div>
+  <div class="read-bar" id="readBar"></div>
+</div>
+
+<div class="wrap">
+  <header class="hero-block" id="sec-overview">
+    <div class="kicker-row">
+      <span>DATA JOURNALISM // DIGITAL PRIVACY INVESTIGATION</span>
+      <span>2018 — 2020 ARCHIVE</span>
+    </div>
+    <div class="hero-masthead">
+      <figure class="hero-wc">
+        <img src="开头图片.webp" alt="Data Breach Word Cloud — Stop Watching Me" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='开头图片.png'}">
+        <figcaption>Word Cloud Source: Compromised Information Types in Data Breach Incidents (2018–2020)</figcaption>
+      </figure>
+      <div class="hero-copy">
+        <h1 id="heroTypeTitle" data-text="Stop Watching Me" title="Click to replay typing animation"><span id="typeOut">Stop Watching Me</span><span class="type-cursor" aria-hidden="true">_</span></h1>
+        <p class="hero-sub">Tracing covert mobile app permissions, biometric overreach, and data breach attribution flows across China's digital ecosystem.</p>
+      </div>
+    </div>
+
+    <!-- 3D Three.js Interactive Exposure Topology + Compromised Information Taxonomy -->
+    <div class="field-panel">
+      <div class="field-top">
+        <span class="field-title">3D Exposure Topology · Compromised Information Types (2018–2020)</span>
+        <button type="button" class="mask-btn" id="maskBtn">Mask Local Telemetry</button>
+      </div>
+
+      <div class="hero-three-stage" id="heroThreeWrap" aria-label="Interactive 3D data breach node topology">
+        <canvas id="heroThreeCv"></canvas>
+        <span class="three-hud-tl" id="threeHudTl">NODE 01 // CRITICAL EXPOSURE</span>
+        <span class="three-hud-br">DRAG TO ORBIT · CLICK NODE TO INSPECT</span>
+      </div>
+
+      <div class="node-cloud" id="nodeCloud">
+        <button type="button" class="d-node on" data-idx="0" data-sev="critical" data-title="Biometric Identifiers" data-desc="Facial geometry and fingerprint templates. Unlike passwords, immutable biological traits cannot be revoked or reissued once leaked."><b>01</b>Biometric Identifiers</button>
+        <button type="button" class="d-node" data-idx="1" data-sev="high" data-title="Personally Identifiable Info (PII)" data-desc="National ID numbers, phone numbers, and residential addresses—frequently traded as core identity keys in underground data markets."><b>02</b>PII Records</button>
+        <button type="button" class="d-node" data-idx="2" data-sev="high" data-title="Financial Details" data-desc="Bank card credentials, payment tokens, and transaction histories exposed through insecure third-party SDKs and credential stuffing."><b>03</b>Financial Details</button>
+        <button type="button" class="d-node" data-idx="3" data-sev="critical" data-title="Medical Histories" data-desc="Clinical records and diagnostic histories. Healthcare incurs the highest breach costs and longest containment cycles across all sectors."><b>04</b>Medical Histories</button>
+        <button type="button" class="d-node" data-idx="4" data-sev="high" data-title="Device Identifiers (IMEI / ID)" data-desc="Hardware-level handset fingerprints that enable ad networks to stitch user activity across otherwise unrelated apps."><b>05</b>Device IMEI / ID</button>
+        <button type="button" class="d-node" data-idx="5" data-sev="high" data-title="Precise Location" data-desc="Continuous background GPS and Wi-Fi pings mapping daily commutes, workplaces, and residential boundaries."><b>06</b>Precise Location</button>
+        <button type="button" class="d-node" data-idx="6" data-sev="med" data-title="Installed Application List" data-desc="Full inventory of apps on a user's phone, used to infer income, lifestyle habits, and competitor app usage."><b>07</b>Installed App List</button>
+        <button type="button" class="d-node" data-idx="7" data-sev="med" data-title="Trade Secrets &amp; IP" data-desc="Proprietary enterprise datasets and intellectual property targeted by external cyberattacks and insider leaks."><b>08</b>Trade Secrets &amp; IP</button>
+      </div>
+      <div class="node-readout">
+        <div class="nr-desc">
+          <strong id="nodeTitle">Biometric Identifiers</strong>
+          <span id="nodeDesc">Facial geometry and fingerprint templates. Unlike passwords, immutable biological traits cannot be revoked or reissued once leaked.</span>
+        </div>
+        <div class="nr-live">
+          <em>Local Browser Signals Visible Now</em>
+          <code id="liveSignal">Detecting viewport &amp; locale…</code>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="lead-box rv">
+    <p>Have you ever chatted about a product only to see identical ads pop up on your phone moments later? Do not mistake this for convenience—your personal data is already being harvested and exposed.</p>
+  </div>
+
+  <h2 class="rv">What Is a Data Breach?</h2>
+  <p class="rv">A data breach is a security violation in which sensitive, protected, or confidential data is copied, transmitted, viewed, stolen, or used by an unauthorized party.</p>
+  <p class="rv">Breached records take many forms, spanning financial details, medical histories, personally identifiable information (PII), trade secrets, intellectual property, and even biometric identifiers. While public awareness is growing, many users still overlook the silent erosion of their digital privacy.</p>
+
+  <h2 id="sec-lawsuit" class="rv">China's First Facial Recognition Lawsuit</h2>
+  <div class="case-box open rv" id="caseBox">
+    <div class="case-head">
+      <button class="gavel-trigger" id="click1" type="button" aria-expanded="true">
+        <svg class="gavel-svg" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14 4l6 6M11 7l6 6M4 20l7-7M12.5 5.5l-4 4 6 6 4-4-6-6zM2 21h8"/>
+        </svg>
+        <span>Guo Bing v. Hangzhou Safari Park · Case Dossier</span>
+      </button>
+      <span class="case-badge">Click to toggle · Apr. 2019 Landmark Case</span>
+    </div>
+
+    <div class="case-drawer" id="guobing">
+      <div class="stage-tabs" id="caseTabs">
+        <button type="button" class="st-tab on" data-stage="0">01 · Annual Pass &amp; Fingerprint</button>
+        <button type="button" class="st-tab" data-stage="1">02 · Unilateral Facial Scan</button>
+        <button type="button" class="st-tab" data-stage="2">03 · Litigation &amp; Public Debate</button>
+      </div>
+      <p class="stage-copy" id="stageCopy">In April 2019, Guo Bing, an associate professor at Zhejiang Sci-Tech University, purchased an annual pass to Hangzhou Safari Park and registered his fingerprint for entry.</p>
+
+      <div class="bio-compare">
+        <div class="bio-col safe">
+          <strong>Traditional Credentials (Passwords / Cards)</strong>
+          <span>Revocable if compromised—users can reset passwords, cancel cards, and sever the leaked identifier.</span>
+        </div>
+        <div class="bio-col risk">
+          <strong>Biometric Identifiers (Face / Fingerprint)</strong>
+          <span>Immutable biological traits—once captured and leaked without consent, exposure risk is permanent.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="rv">Rapid advances in data analytics have brought undeniable convenience, yet pervasive tracking renders personal profiles increasingly transparent. In an era of covert background harvesting, individuals can rarely tell whether their data has been captured, who holds it, or how it will be monetized.</p>
+
+  <h2 id="sec-permissions" class="rv">Overreach of Mobile App Permissions</h2>
+  <p class="rv">As smartphones anchor daily life, mobile operators aggressively compete for user telemetry. According to the <em>Survey Report on Personal Information Leakage via Mobile Apps</em> by the China Consumers Association (<strong>5,458 valid questionnaires</strong>), <strong>4,503 respondents (82.5%)</strong> reported experiencing personal data leaks, compared with only <strong>808 (14.8%)</strong> who had not.</p>
+
+  <!-- Interactive Survey Benchmark & App Permission Simulator (Verified against CCA Survey Chart) -->
+  <div class="sim-box rv">
+    <div class="stat-banner">
+      <div class="big-stat">82.5%<small>4,503 / 5,458</small></div>
+      <div class="stat-meta">
+        <strong>4,503 Respondents Experienced Personal Data Leaks (vs. 808 None)</strong>
+        <span>Source: China Consumers Association Survey Report (N = 5,458 valid questionnaires)</span>
+        <div class="meter-track" title="Experienced leaks: 4,503 (82.5%) | None: 808 (14.8%)"><div class="meter-fill"></div></div>
+      </div>
+    </div>
+
+    <div class="cca-cats">
+      <div class="cca-cats-head">
+        <span>Suspected Excessive Collection / Use by Apps (Top Reported Categories)</span>
+        <b>Reports (N = 5,458)</b>
+      </div>
+      <div class="cca-chips">
+        <span class="cca-chip top">Location Info <em>3,220</em></span>
+        <span class="cca-chip top">Contacts / Address Book <em>1,528</em></span>
+        <span class="cca-chip">Identity Info (ID) <em>1,255</em></span>
+        <span class="cca-chip">Phone Number <em>1,201</em></span>
+        <span class="cca-chip">Personal Photos <em>655</em></span>
+        <span class="cca-chip">Financial Info <em>600</em></span>
+        <span class="cca-chip">Biometric Info <em>546</em></span>
+        <span class="cca-chip">Work Info <em>382</em></span>
+        <span class="cca-chip">Transaction Records <em>327</em></span>
+      </div>
+    </div>
+
+    <div class="perm-sim-grid">
+      <div class="perm-toggles" id="permToggles">
+        <button type="button" class="perm-btn on" data-perm="imei">
+          <div>
+            <strong>Read Device Identifiers (IMEI / ID)</strong>
+            <span>Acts as a permanent digital fingerprint for your handset, enabling cross-platform tracking.</span>
+          </div>
+          <span class="sw-pill">ON</span>
+        </button>
+        <button type="button" class="perm-btn on" data-perm="loc">
+          <div>
+            <strong>Read Precise Location · #1 Survey Vector (3,220 cases)</strong>
+            <span>Continuously logs daily movement trajectories and residential boundaries.</span>
+          </div>
+          <span class="sw-pill">ON</span>
+        </button>
+        <button type="button" class="perm-btn" data-perm="apps">
+          <div>
+            <strong>Read Installed Application List</strong>
+            <span>Infers behavioral habits and consumer preferences while monitoring competitor apps.</span>
+          </div>
+          <span class="sw-pill">OFF</span>
+        </button>
+      </div>
+
+      <div class="profile-out">
+        <div>
+          <div class="po-head" id="riskLevel">Exposure Profile · 2 / 3 Vectors Active</div>
+          <div class="po-tags" id="poTags"></div>
+        </div>
+        <p class="po-note" id="poNote">Combining hardware ID with background GPS allows ad networks to link your physical commute with your persistent device identity.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="rv">Five consecutive enforcement notices issued by the Ministry of Industry and Information Technology (MIIT) highlight widespread compliance violations across major mobile applications:</p>
+
+  <!-- Frameless, Full-Width Proportional Embedded Flourish Chart 1 (Enlarged so dots and controls render cleanly) -->
+  <div class="embed-clean rv">
+    <iframe id="frMiit" name="MIIT" src="MIIT.html" height="580" data-base="580" title="MIIT Mobile App Compliance Violations"></iframe>
+    <div class="embed-foot">
+      <span class="note-inline">Tip: Switch to
+        <svg class="bar-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14h12M4 14V8M8 14V4M12 14V6"/></svg>
+        bar mode, adjust X/Y axes, and shade by App Category.
+      </span>
+      <button type="button" class="size-link" data-target="frMiit" data-compact="580" data-full="740">Expand view ↕</button>
+    </div>
+  </div>
+
+  <p class="rv">Most flagged apps engaged in unauthorized collection and misuse of personal data, particularly utility tools, e-commerce platforms, and education apps offering <span class="hl">value-added services</span>.</p>
+
+  <h2 id="sec-lifecycle" class="rv">Breach Cost &amp; Containment Lifecycle</h2>
+  <p class="rv">According to IBM Security research, the faster an organization identifies and contains a data breach, the lower the resulting financial and reputational damage. <em>Mean Time to Identify (MTTI)</em> measures how long it takes to detect an incident, while <em>Mean Time to Contain (MTTC)</em> measures the time required to resolve the breach and restore secure operations.</p>
+
+  <!-- Interactive 18-Sector Breach Lifecycle Explorer (Exact Data from IBM 2020 Global Study) -->
+  <div class="cycle-box rv">
+    <div class="cycle-head">
+      <div class="cycle-legend">
+        <span><i style="background:rgba(232,184,75,.8)"></i>MTTI (Days to Identify)</span>
+        <span><i style="background:rgba(255,122,69,.88)"></i>MTTC (Days to Contain)</span>
+        <span style="color:var(--teal)">Total Lifecycle (Days)</span>
+      </div>
+      <button type="button" class="cycle-sort" id="cycleSort">Sort: Longest First ↓</button>
+    </div>
+
+    <div class="cycle-summary">
+      <div class="cs-top">
+        <strong id="csName">Healthcare (Longest Lifecycle)</strong>
+        <code id="csStat">236d Identify + 93d Contain = 329 Days (+49d vs. Global Avg)</code>
+      </div>
+      <div class="timeline-bar" id="tlBar" style="--mtti:71.7%;--mttc:28.3%">
+        <div class="tl-seg tl-mtti" id="tlMtti">MTTI · 236 DAYS</div>
+        <div class="tl-seg tl-mttc" id="tlMttc">MTTC · 93 DAYS</div>
+      </div>
+      <p class="cycle-detail" id="cycleDetail">Healthcare incurs the highest breach costs and longest containment cycle (329 days total, 49 days slower than the 280-day global average). Compromised medical records carry far graver personal consequences than ordinary commercial data.</p>
+    </div>
+
+    <div class="sector-list" id="sectorList" role="listbox" aria-label="Industry breach lifecycle comparison"></div>
+    <div class="cycle-src">Source: IBM Security, <em>2020 Cost of a Data Breach Study: Global Overview</em> (Unit: Days · Note: Excludes Chinese companies)</div>
+  </div>
+
+  <h2 id="sec-incidents" class="rv">Domestic Breach Incidents &amp; Attribution Flows</h2>
+  <p class="rv">We compiled officially verified and police-reported data breach incidents across China between 2018 and 2020:</p>
+
+  <!-- Frameless Embedded Flourish Chart 2 -->
+  <div class="embed-clean rv">
+    <iframe id="frDomestic" name="DomesticIssues" src="DomesticIssues.html" height="630" data-base="630" title="Domestic Data Breach Incidents 2018-2020"></iframe>
+    <div class="embed-foot">
+      <span>Verified &amp; police-reported domestic breach incidents (2018–2020)</span>
+      <button type="button" class="size-link" data-target="frDomestic" data-compact="630" data-full="780">Expand view ↕</button>
+    </div>
+  </div>
+
+  <p class="rv">Data breaches cut across sectors, driven by distinct structural vulnerabilities:</p>
+
+  <!-- Frameless Embedded Flourish Chart 3 -->
+  <div class="embed-clean rv">
+    <iframe id="frSankey" name="Sankey" src="Sankey.html" height="580" data-base="580" title="Data Breach Sector Attribution Sankey Flow"></iframe>
+    <div class="embed-foot">
+      <span>Attribution pathways across sectors and root causes</span>
+      <button type="button" class="size-link" data-target="frSankey" data-compact="580" data-full="720">Expand view ↕</button>
+    </div>
+  </div>
+
+  <p class="rv"><span class="hl">Internet and related services remain the hardest-hit sector.</span> Attribution flows reveal four primary drivers behind domestic incidents: cyberattacks, unauthorized collection, illegal data trafficking, and insider leaks—underscoring urgent gaps in encryption and internal access governance.</p>
+
+  <h2 id="sec-pipl" class="rv">Legal Boundaries &amp; Digital Autonomy</h2>
+  <p class="rv">Public scrutiny triggered by China's first facial recognition lawsuit has accelerated efforts to define clear legal boundaries for data collection.</p>
+  <div class="quote-note rv">These boundaries operate on two levels: technical governance (how data is collected, stored, purged, and safeguarded) and contextual legitimacy (when biometric or personal data may—or must not—be requested).</div>
+  <p class="rv">Embracing intelligent technologies requires parallel institutional guardrails. <span class="hl">On October 13, 2020, the draft Personal Information Protection Law (PIPL) was formally submitted to the Standing Committee of the National People's Congress</span>, establishing enforceable corporate accountability and legal remedies for individuals.</p>
+  <p class="rv">Safeguarding digital privacy remains an ongoing endeavor. Only when statutory accountability is rigorously enforced—giving citizens clear legal recourse against invasive tracking—can a life free from invisible surveillance become reality.</p>
+
+  <footer class="rv">
+    <!-- Interactive Reader Privacy Self-Audit -->
+    <div class="audit-box">
+      <div class="audit-top">
+        <strong>Reader Privacy Self-Audit · Actionable Guardrails</strong>
+        <span class="audit-score" id="auditScore">0 / 4 Guardrails Checked</span>
+      </div>
+      <div class="audit-list" id="auditList">
+        <label class="audit-item"><input type="checkbox"><span>Revoke background "Always Allow" location permissions for utility and shopping apps.</span></label>
+        <label class="audit-item"><input type="checkbox"><span>Deny "Read Installed App List" and device identifier access unless strictly required.</span></label>
+        <label class="audit-item"><input type="checkbox"><span>Opt for PIN or revocable passcodes over mandatory facial scans in non-critical venues.</span></label>
+        <label class="audit-item"><input type="checkbox"><span>Reset mobile advertising identifiers periodically and limit ad personalization.</span></label>
+      </div>
+    </div>
+
+    <div class="foot-bar">
+      <span>Team: Lin Wang, Jiayi Yang, Shiyi Wang, Mengyan Yang</span>
+      <button type="button" class="top-btn" id="backTop">Back to Top ↑</button>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const $=(s,r=document)=>[...r.querySelectorAll(s)],$1=(s,r=document)=>r.querySelector(s);
+  const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* Ambient Cursor Spotlight */
+  addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse')return;
+    document.body.style.setProperty('--mx',e.clientX+'px');
+    document.body.style.setProperty('--my',e.clientY+'px');
+  },{passive:true});
+
+  /* Reading Progress Bar & Active Chapter Nav */
+  const readBar=$1('#readBar'),navLinks=$('.chap-nav a'),secs=navLinks.map(a=>$1(a.getAttribute('href'))).filter(Boolean);
+  let scrollRatio=0;
+  const onScroll=()=>{
+    const maxS=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+    scrollRatio=scrollY/maxS;
+    if(readBar)readBar.style.setProperty('--rp',scrollRatio.toFixed(4));
+    let cur=secs[0]?.id||'';
+    secs.forEach(s=>{if(s.getBoundingClientRect().top<=130)cur=s.id});
+    navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+  };
+  addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  /* Scroll Reveal */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+  }),{threshold:.08});
+  $('.rv').forEach(el=>io.observe(el));
+
+  /* 01. Interactive Compromised Data Taxonomy + Local Browser Telemetry */
+  const nTitle=$1('#nodeTitle'),nDesc=$1('#nodeDesc'),hudTl=$1('#threeHudTl');
+  const nodeBtns=$('.d-node');
+  let activeNodeIdx=0,masked=false,threeCtrl=null;
+
+  const selectNode=idx=>{
+    activeNodeIdx=idx;
+    nodeBtns.forEach((b,k)=>b.classList.toggle('on',k===idx));
+    const btn=nodeBtns[idx];
+    if(btn){
+      nTitle.textContent=btn.dataset.title;
+      nDesc.textContent=btn.dataset.desc;
+      if(hudTl){
+        const sev=(btn.dataset.sev||'high').toUpperCase();
+        hudTl.textContent=masked
+          ? 'SHIELD ACTIVE // TELEMETRY MASKED'
+          : `NODE ${String(idx+1).padStart(2,'0')} // ${sev} EXPOSURE`;
+      }
+    }
+    if(threeCtrl&&threeCtrl.focusNode)threeCtrl.focusNode(idx);
+  };
+
+  $1('#nodeCloud').addEventListener('click',e=>{
+    const btn=e.target.closest('.d-node');
+    if(!btn)return;
+    selectNode(Number(btn.dataset.idx)||0);
+  });
+
+  const liveSignal=$1('#liveSignal'),maskBtn=$1('#maskBtn');
+  const updateTelemetry=()=>{
+    if(masked){
+      liveSignal.textContent='[MASKED] Viewport: **** · TZ: Redacted · Lang: **';
+      if(hudTl)hudTl.textContent='SHIELD ACTIVE // TELEMETRY MASKED';
+      return;
+    }
+    const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'Local';
+    const touch=('ontouchstart' in window||navigator.maxTouchPoints>0)?'Touch':'Pointer';
+    liveSignal.textContent=`${innerWidth}×${innerHeight}px · ${tz} · ${navigator.language||'en'} · ${touch}`;
+    const btn=nodeBtns[activeNodeIdx];
+    if(hudTl&&btn)hudTl.textContent=`NODE ${String(activeNodeIdx+1).padStart(2,'0')} // ${(btn.dataset.sev||'high').toUpperCase()} EXPOSURE`;
+  };
+  updateTelemetry();
+  addEventListener('resize',updateTelemetry);
+  maskBtn.addEventListener('click',()=>{
+    masked=!masked;
+    maskBtn.classList.toggle('masked',masked);
+    maskBtn.textContent=masked?'Telemetry Masked ✓':'Mask Local Telemetry';
+    updateTelemetry();
+    if(threeCtrl&&threeCtrl.setMasked)threeCtrl.setMasked(masked);
+  });
+
+  /* 02. Guo Bing Case Dossier & Stage Switcher */
+  const caseBox=$1('#caseBox'),gavelBtn=$1('#click1');
+  gavelBtn.addEventListener('click',()=>{
+    const open=caseBox.classList.toggle('open');
+    gavelBtn.setAttribute('aria-expanded',String(open));
+  });
+  const STAGES=[
+    'In April 2019, Guo Bing, an associate professor at Zhejiang Sci-Tech University, purchased an annual pass to Hangzhou Safari Park and registered his fingerprint for entry.',
+    'When the park later replaced fingerprint entry with mandatory facial recognition and refused a refund, Guo sued the operator over unilateral collection of immutable biometric data.',
+    'The landmark litigation sparked nationwide debate: while facial recognition streamlines mobile payments, airport security, and smart access, unchecked collection of immutable biometric data poses irreversible privacy risks.'
+  ];
+  const stageCopy=$1('#stageCopy');
+  $1('#caseTabs').addEventListener('click',e=>{
+    const tab=e.target.closest('.st-tab');
+    if(!tab)return;
+    $('.st-tab').forEach(t=>t.classList.remove('on'));
+    tab.classList.add('on');
+    stageCopy.textContent=STAGES[Number(tab.dataset.stage)]||STAGES[0];
+  });
+
+  /* 03. Mobile App Permission Simulator */
+  const state={imei:true,loc:true,apps:false};
+  const poTags=$1('#poTags'),poNote=$1('#poNote'),riskLevel=$1('#riskLevel');
+  const renderPermProfile=()=>{
+    const active=Object.entries(state).filter(([,v])=>v).map(([k])=>k);
+    riskLevel.textContent=`Exposure Profile · ${active.length} / 3 Vectors Active`;
+    const tags=[];
+    if(state.imei)tags.push('Persistent Handset ID');
+    if(state.loc)tags.push('Home & Commute Geofencing');
+    if(state.apps)tags.push('App Habit & Competitor Graph');
+    if(state.imei && state.loc)tags.push('Cross-App Location Stitching');
+    if(state.imei && state.apps)tags.push('Targeted Ad Lookalike Profile');
+    if(active.length===3)tags.push('Full Behavioral Twin');
+
+    poTags.innerHTML=tags.length
+      ? tags.map(t=>`<span class="po-tag">${t}</span>`).join('')
+      : '<span class="po-tag idle">Minimal Telemetry Surface</span>';
+
+    if(active.length===3){
+      poNote.textContent='All three vectors active: third-party SDKs can bind your hardware fingerprint, daily movement trajectories, and installed app portfolio into a unified commercial profile.';
+    }else if(active.length===2){
+      poNote.textContent='Two vectors active: combining persistent identifiers with location or app lists enables cross-platform behavioral retargeting.';
+    }else if(active.length===1){
+      poNote.textContent='Single vector active: isolated telemetry still leaks device-level or spatial metadata to background trackers.';
+    }else{
+      poNote.textContent='All three sensitive permissions revoked: background cross-app tracking and behavioral profiling are substantially restricted.';
+    }
+    if(threeCtrl&&threeCtrl.setPermCount)threeCtrl.setPermCount(active.length);
+  };
+  renderPermProfile();
+  $1('#permToggles').addEventListener('click',e=>{
+    const btn=e.target.closest('.perm-btn');
+    if(!btn)return;
+    const k=btn.dataset.perm;
+    state[k]=!state[k];
+    btn.classList.toggle('on',state[k]);
+    $1('.sw-pill',btn).textContent=state[k]?'ON':'OFF';
+    renderPermProfile();
+  });
+
+  /* Hero Title Code-Typing Effect with Blinking "_" Cursor */
+  (function initHeroTypewriter(){
+    const h1=$1('#heroTypeTitle'),out=$1('#typeOut');
+    if(!h1||!out)return;
+    const fullText=h1.dataset.text||'Stop Watching Me';
+    let timer=0;
+    const play=()=>{
+      clearInterval(timer);
+      if(RM){out.textContent=fullText;return}
+      out.textContent='';
+      let idx=0;
+      timer=setInterval(()=>{
+        idx++;
+        out.textContent=fullText.slice(0,idx);
+        if(idx>=fullText.length)clearInterval(timer);
+      },78);
+    };
+    setTimeout(play,240);
+    h1.addEventListener('click',play);
+  })();
+
+  /* 04. Breach Cost & Containment Lifecycle Explorer (Exact 18 Rows from IBM 2020 Study) */
+  const SECTORS_DATA=[
+    {id:'health',name:'Healthcare',mtti:236,mttc:93,tot:329,note:'Healthcare incurs the highest breach costs and longest containment cycle (329 days total, +49 days above the 280-day global average). Compromised medical records carry far graver personal consequences than ordinary commercial data.'},
+    {id:'public',name:'Public Sector',mtti:231,mttc:93,tot:324,note:'Public-sector institutions face prolonged 231-day detection windows and 93-day containment cycles across legacy citizen databases.'},
+    {id:'ent',name:'Entertainment',mtti:224,mttc:90,tot:314,note:'Media and entertainment platforms average 314 total days to identify and contain breaches across user subscription accounts.'},
+    {id:'retail',name:'Retail',mtti:228,mttc:83,tot:311,note:'Retail systems average 228 days to detect point-of-sale and e-commerce credential compromises, plus 83 days to contain.'},
+    {id:'cons',name:'Consumer',mtti:226,mttc:81,tot:307,note:'Consumer-facing apps and brands require 307 days on average to resolve breaches involving customer profiles and loyalty data.'},
+    {id:'ind',name:'Industrial',mtti:220,mttc:82,tot:302,note:'Industrial organizations average 220 days to identify intrusions and 82 days to contain operational network exposure.'},
+    {id:'serv',name:'Services',mtti:210,mttc:76,tot:286,note:'Professional and commercial service providers sit just above the global average at 286 total lifecycle days.'},
+    {id:'edu',name:'Education',mtti:212,mttc:71,tot:283,note:'Educational institutions average 212 days to detect breaches across student and faculty records, and 71 days to contain.'},
+    {id:'media',name:'Media',mtti:201,mttc:80,tot:281,note:'Media organizations match the global benchmark almost identically at 201 days to identify and 80 days to contain (281 days total).'},
+    {id:'avg',name:'Global Average',mtti:207,mttc:73,tot:280,isAvg:true,note:'Across all surveyed global industries in the 2020 IBM study, organizations took an average of 207 days to identify and 73 days to contain a breach (280 days total).'},
+    {id:'logis',name:'Transportation',mtti:203,mttc:72,tot:275,note:'Transportation and logistics operators average 203 days for identification and 72 days for containment (275 days total).'},
+    {id:'hosp',name:'Hospitality',mtti:200,mttc:75,tot:275,note:'Hospitality chains average 200 days to detect reservation and loyalty database leaks and 75 days to contain them.'},
+    {id:'pharma',name:'Pharmaceuticals',mtti:191,mttc:66,tot:257,note:'Pharmaceutical enterprises shorten detection to 191 days and containment to 66 days (257 days total) to protect R&D intellectual property.'},
+    {id:'energy',name:'Energy',mtti:197,mttc:57,tot:254,note:'Energy infrastructure operators average 197 days to identify threats and 57 days to contain incidents (254 days total).'},
+    {id:'comm',name:'Communications',mtti:191,mttc:60,tot:251,note:'Telecom and communications carriers detect breaches in 191 days on average and contain them within 60 days (251 days total).'},
+    {id:'tech',name:'Technology',mtti:187,mttc:59,tot:246,note:'Technology firms rank third-fastest at 187 days to identify and 59 days to contain (246 days total), 34 days faster than the global average.'},
+    {id:'res',name:'Research',mtti:187,mttc:57,tot:244,note:'Research institutions match technology in detection speed (187 days) and contain incidents in 57 days (244 days total).'},
+    {id:'fin',name:'Financial (Fastest)',mtti:177,mttc:56,tot:233,note:'Financial institutions achieve the fastest lifecycle across all 17 sectors (177 days to identify + 56 days to contain = 233 days, 47 days faster than the global average).'}
+  ];
+
+  const sectorList=$1('#sectorList'),cycleSort=$1('#cycleSort');
+  const csName=$1('#csName'),csStat=$1('#csStat'),tlBar=$1('#tlBar'),tlMtti=$1('#tlMtti'),tlMttc=$1('#tlMttc'),cycleDetail=$1('#cycleDetail');
+  let selectedSecId='health',sortDesc=true;
+
+  const selectSector=id=>{
+    selectedSecId=id;
+    const d=SECTORS_DATA.find(x=>x.id===id)||SECTORS_DATA[0];
+    const diff=d.tot-280;
+    const diffStr=diff===0?'Global Benchmark':(diff>0?`+${diff}d vs. Global Avg`:`${diff}d vs. Global Avg`);
+    csName.textContent=d.name;
+    csStat.textContent=`${d.mtti}d Identify + ${d.mttc}d Contain = ${d.tot} Days (${diffStr})`;
+    const pId=((d.mtti/d.tot)*100).toFixed(1)+'%';
+    const pCt=((d.mttc/d.tot)*100).toFixed(1)+'%';
+    tlBar.style.setProperty('--mtti',pId);
+    tlBar.style.setProperty('--mttc',pCt);
+    tlMtti.textContent=`MTTI · ${d.mtti} DAYS`;
+    tlMttc.textContent=`MTTC · ${d.mttc} DAYS`;
+    cycleDetail.textContent=d.note;
+    $('.sec-row',sectorList).forEach(r=>r.classList.toggle('on',r.dataset.id===id));
+  };
+
+  const renderSectorList=()=>{
+    const rows=sortDesc?[...SECTORS_DATA]:[...SECTORS_DATA].reverse();
+    const maxDays=340;
+    sectorList.innerHTML=rows.map(d=>{
+      const wId=((d.mtti/maxDays)*100).toFixed(2);
+      const wCt=((d.mttc/maxDays)*100).toFixed(2);
+      return `<button type="button" class="sec-row${d.isAvg?' avg':''}${d.id===selectedSecId?' on':''}" data-id="${d.id}">
+        <span class="sec-name">${d.name}</span>
+        <span class="sec-track"><i class="sec-b-id" style="width:${wId}%"></i><i class="sec-b-ct" style="width:${wCt}%"></i></span>
+        <span class="sec-tot">${d.tot}d</span>
+      </button>`;
+    }).join('');
+  };
+
+  if(sectorList){
+    renderSectorList();
+    selectSector('health');
+    sectorList.addEventListener('click',e=>{
+      const row=e.target.closest('.sec-row');
+      if(row)selectSector(row.dataset.id);
+    });
+  }
+  if(cycleSort){
+    cycleSort.addEventListener('click',()=>{
+      sortDesc=!sortDesc;
+      cycleSort.textContent=sortDesc?'Sort: Longest First ↓':'Sort: Shortest First ↑';
+      renderSectorList();
+    });
+  }
+
+  /* Frameless Embedded Flourish Iframes: Auto-fit Height & Transparent Blending */
+  $('.embed-clean iframe').forEach(ifr=>{
+    const baseH=Number(ifr.dataset.base)||580;
+    const syncFrame=()=>{
+      try{
+        const doc=ifr.contentDocument;
+        if(doc&&doc.body){
+          doc.documentElement.style.background='transparent';
+          doc.body.style.background='transparent';
+          doc.body.style.margin='0';
+          const h=Math.max(doc.body.scrollHeight,doc.documentElement.scrollHeight);
+          if(h>200)ifr.height=Math.max(baseH,h+14);
+        }
+      }catch{}
+    };
+    ifr.addEventListener('load',()=>{
+      syncFrame();
+      setTimeout(syncFrame,600);
+      setTimeout(syncFrame,1600);
+    });
+  });
+  $('.size-link').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const ifr=$1('#'+btn.dataset.target);
+      if(!ifr)return;
+      const expanded=btn.classList.toggle('exp');
+      ifr.height=expanded?btn.dataset.full:btn.dataset.compact;
+      btn.textContent=expanded?'Compact view ↕':'Expand view ↕';
+    });
+  });
+
+  /* Footer Self-Audit & Back to Top */
+  const auditScore=$1('#auditScore');
+  $1('#auditList').addEventListener('change',e=>{
+    const box=e.target.closest('.audit-item');
+    if(box)box.classList.toggle('done',e.target.checked);
+    const n=$('#auditList input:checked').length;
+    auditScore.textContent=`${n} / 4 Guardrails Checked`;
+  });
+  $1('#backTop').addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+  /* ───── Three.js 3D Motion System: Hero Interactive Exposure Sphere + Ambient Telemetry Field ───── */
+  const loadScript=(u,ms=7000)=>new Promise(res=>{
+    const s=document.createElement('script'),t=setTimeout(()=>{s.remove();res(false)},ms);
+    s.onload=()=>{clearTimeout(t);res(true)};s.onerror=()=>{clearTimeout(t);s.remove();res(false)};
+    s.src=u;document.head.append(s);
+  });
+  async function ensureThree(){
+    if(window.THREE)return true;
+    for(const u of['../../js/three.min.js','https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js','https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'])
+      if(await loadScript(u)&&window.THREE)return true;
+    return false;
+  }
+
+  (async function initThreeScenes(){
+    const ok=await ensureThree();
+    if(!ok||!window.THREE)return;
+
+    /* A. Hero Interactive 3D Exposure Topology */
+    const wrap=$1('#heroThreeWrap'),cv=$1('#heroThreeCv');
+    if(wrap&&cv){
+      const renderer=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'});
+      renderer.setPixelRatio(Math.min(1.75,devicePixelRatio||1));
+      const scene=new THREE.Scene();
+      const camera=new THREE.PerspectiveCamera(34,2,0.1,100);
+      camera.position.set(0,0.45,6.4);
+      camera.lookAt(0,0,0);
+
+      const rootGrp=new THREE.Group();
+      scene.add(rootGrp);
+
+      /* Central Core (User Handset / Identity) */
+      const coreWire=new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(0.76,1)),
+        new THREE.LineBasicMaterial({color:0xe8b84b,transparent:true,opacity:0.55})
+      );
+      const coreInner=new THREE.Mesh(
+        new THREE.IcosahedronGeometry(0.42,0),
+        new THREE.MeshBasicMaterial({color:0xff7a45,wireframe:true,transparent:true,opacity:0.35})
+      );
+      rootGrp.add(coreWire,coreInner);
+
+      /* Protective Shield Dome (Expands when "Mask Local Telemetry" is active) */
+      const shieldDome=new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.38,1)),
+        new THREE.LineBasicMaterial({color:0x4ecdc4,transparent:true,opacity:0.0})
+      );
+      shieldDome.scale.setScalar(0.6);
+      rootGrp.add(shieldDome);
+
+      /* Equatorial & Inclined Radar Orbits */
+      const makeOrbit=(r,rx,rz,op)=>{
+        const pts=[];
+        for(let i=0;i<=96;i++){const a=(i/96)*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*r,0,Math.sin(a)*r))}
+        const line=new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(pts),
+          new THREE.LineBasicMaterial({color:0xdce4ee,transparent:true,opacity:op})
+        );
+        line.rotation.set(rx,0,rz);
+        return line;
+      };
+      const orb1=makeOrbit(2.15,0.22,0.12,0.12);
+      const orb2=makeOrbit(2.45,-0.38,-0.25,0.08);
+      rootGrp.add(orb1,orb2);
+
+      /* 8 Compromised Data Nodes on Fibonacci-like Spherical Belt */
+      const NODE_DATA=[
+        {sev:'critical',phi:0.35,theta:0.0},
+        {sev:'high',    phi:-0.42,theta:Math.PI*0.25},
+        {sev:'high',    phi:0.48,theta:Math.PI*0.5},
+        {sev:'critical',phi:-0.32,theta:Math.PI*0.75},
+        {sev:'high',    phi:0.40,theta:Math.PI*1.0},
+        {sev:'high',    phi:-0.46,theta:Math.PI*1.25},
+        {sev:'med',     phi:0.30,theta:Math.PI*1.5},
+        {sev:'med',     phi:-0.36,theta:Math.PI*1.75}
+      ];
+      const R=2.15;
+      const nodes=[],hitMeshes=[],pulses=[];
+      const hitMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false});
+
+      NODE_DATA.forEach((nd,i)=>{
+        const pos=new THREE.Vector3(
+          Math.sin(nd.theta)*Math.cos(nd.phi)*R,
+          Math.sin(nd.phi)*R,
+          Math.cos(nd.theta)*Math.cos(nd.phi)*R
+        );
+        const col=nd.sev==='critical'?0xff7a45:(nd.sev==='high'?0xe8b84b:0x8c99ad);
+        const holder=new THREE.Group();
+        holder.position.copy(pos);
+
+        const dot=new THREE.Mesh(
+          new THREE.OctahedronGeometry(nd.sev==='critical'?0.13:0.105,0),
+          new THREE.MeshBasicMaterial({color:col})
+        );
+        const haloPts=[];
+        for(let k=0;k<=40;k++){const a=(k/40)*Math.PI*2;haloPts.push(new THREE.Vector3(Math.cos(a)*0.24,Math.sin(a)*0.24,0))}
+        const halo=new THREE.Line(
+          new THREE.BufferGeometry().setFromPoints(haloPts),
+          new THREE.LineBasicMaterial({color:col,transparent:true,opacity:i===0?0.9:0.25})
+        );
+        const hit=new THREE.Mesh(new THREE.SphereGeometry(0.32,8,8),hitMat);
+        hit.userData.index=i;
+
+        holder.add(dot,halo,hit);
+        rootGrp.add(holder);
+        hitMeshes.push(hit);
+
+        /* Curved Arc from Core to Node */
+        const mid=pos.clone().multiplyScalar(0.52);
+        mid.y+=(i%2?0.38:-0.38);
+        const curve=new THREE.QuadraticBezierCurve3(new THREE.Vector3(0,0,0),mid,pos);
+        const arcMat=new THREE.LineBasicMaterial({color:col,transparent:true,opacity:i===0?0.62:0.20});
+        const arc=new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(28)),arcMat);
+        rootGrp.add(arc);
+
+        /* Traveling Data Packet along the Arc */
+        const pkt=new THREE.Mesh(
+          new THREE.SphereGeometry(0.042,6,6),
+          new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.85})
+        );
+        rootGrp.add(pkt);
+        pulses.push({pkt,curve,offset:i*0.13,speed:0.32+(i%3)*0.08});
+        nodes.push({nd,holder,dot,halo,arcMat,col,theta:nd.theta,phi:nd.phi});
+      });
+
+      const resizeHero=()=>{
+        const w=wrap.clientWidth||800,h=wrap.clientHeight||245;
+        renderer.setSize(w,h,false);
+        camera.aspect=w/Math.max(1,h);
+        camera.updateProjectionMatrix();
+      };
+      resizeHero();
+      new ResizeObserver(resizeHero).observe(wrap);
+
+      /* Orbit & Click Interaction */
+      let rotY=0,targetRotY=0,rotX=0.08,targetRotX=0.08;
+      let down=false,moved=false,sx=0,sy=0,r0Y=0,r0X=0,autoSpin=true;
+      const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
+
+      wrap.addEventListener('pointerdown',e=>{
+        down=true;moved=false;sx=e.clientX;sy=e.clientY;r0Y=targetRotY;r0X=targetRotX;
+        wrap.classList.add('grab');
+      });
+      addEventListener('pointermove',e=>{
+        if(!down)return;
+        const dx=e.clientX-sx,dy=e.clientY-sy;
+        if(Math.hypot(dx,dy)>5){moved=true;autoSpin=false}
+        if(moved){
+          targetRotY=r0Y+dx*0.008;
+          targetRotX=Math.max(-0.55,Math.min(0.55,r0X+dy*0.006));
+        }
+      },{passive:true});
+      addEventListener('pointerup',e=>{
+        if(!down)return;
+        down=false;wrap.classList.remove('grab');
+        if(!moved){
+          const r=cv.getBoundingClientRect();
+          ptr.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
+          ray.setFromCamera(ptr,camera);
+          const hits=ray.intersectObjects(hitMeshes,false);
+          if(hits.length)selectNode(hits[0].object.userData.index);
+        }
+      });
+
+      let shieldAmt=0,shieldGoal=0,permFactor=2/3;
+      threeCtrl={
+        focusNode(idx){
+          const n=nodes[idx];if(!n)return;
+          autoSpin=false;
+          /* Smoothly rotate node toward camera (+Z) */
+          const desired=-n.theta;
+          const twoPi=Math.PI*2;
+          let diff=(desired-targetRotY)%twoPi;
+          if(diff>Math.PI)diff-=twoPi;
+          if(diff<-Math.PI)diff+=twoPi;
+          targetRotY+=diff;
+          targetRotX=Math.max(-0.4,Math.min(0.4,n.phi*0.65));
+        },
+        setMasked(isMasked){shieldGoal=isMasked?1:0},
+        setPermCount(cnt){permFactor=Math.max(0.15,cnt/3)}
+      };
+
+      let heroVis=true,lastT=performance.now();
+      new IntersectionObserver(es=>{heroVis=es[0].isIntersecting},{threshold:0.05}).observe(wrap);
+
+      const renderHero=now=>{
+        const dt=Math.min(0.05,(now-lastT)/1000);lastT=now;
+        if(heroVis && !document.hidden){
+          const t=now*0.001;
+          if(autoSpin && !RM)targetRotY+=dt*0.24;
+          rotY+=(targetRotY-rotY)*(RM?1:1-Math.exp(-7*dt));
+          rotX+=(targetRotX-rotX)*(RM?1:1-Math.exp(-7*dt));
+          rootGrp.rotation.set(rotX,rotY,0);
+
+          coreWire.rotation.y=-t*0.35;
+          coreInner.rotation.x=t*0.5;
+          orb1.rotation.y=t*0.18;
+          orb2.rotation.y=-t*0.14;
+
+          shieldAmt+=(shieldGoal-shieldAmt)*(RM?1:1-Math.exp(-6*dt));
+          shieldDome.visible=shieldAmt>0.02;
+          shieldDome.scale.setScalar(0.65+shieldAmt*0.42);
+          shieldDome.material.opacity=shieldAmt*0.55;
+          shieldDome.rotation.y=t*0.25;
+
+          const leakVis=1-shieldAmt*0.85;
+          nodes.forEach((n,i)=>{
+            const isSel=(i===activeNodeIdx);
+            const sc=isSel?(1.32+Math.sin(t*4)*0.08):1.0;
+            n.dot.scale.setScalar(sc);
+            n.halo.lookAt(camera.position);
+            n.halo.material.opacity=(isSel?0.92:0.24)*leakVis;
+            n.arcMat.opacity=(isSel?0.65:0.18)*leakVis*(0.55+permFactor*0.45);
+          });
+
+          pulses.forEach((p,i)=>{
+            const u=(t*p.speed+p.offset)%1;
+            p.pkt.position.copy(p.curve.getPoint(u));
+            const isSel=(i===activeNodeIdx);
+            p.pkt.visible=leakVis>0.25;
+            p.pkt.material.opacity=(isSel?0.95:0.45)*leakVis;
+            p.pkt.scale.setScalar(isSel?1.25:0.85);
+          });
+
+          renderer.render(scene,camera);
+        }
+        requestAnimationFrame(renderHero);
+      };
+      requestAnimationFrame(renderHero);
+    }
+
+    /* B. Subtle Ambient 3D Telemetry Field (Background Horizon & Floating Signal Nodes) */
+    const bgCv=$1('#ambientThreeCv');
+    if(bgCv && !RM){
+      const bgRen=new THREE.WebGLRenderer({canvas:bgCv,alpha:true,antialias:false,powerPreference:'low-power'});
+      bgRen.setPixelRatio(1);
+      const bgScene=new THREE.Scene();
+      const bgCam=new THREE.PerspectiveCamera(45,innerWidth/Math.max(1,innerHeight),0.1,100);
+      bgCam.position.set(0,1.4,9);
+
+      const bgGrp=new THREE.Group();
+      bgScene.add(bgGrp);
+
+      /* Large Subtle Radar Sphere Wireframe */
+      const globe=new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.SphereGeometry(5.4,18,12)),
+        new THREE.LineBasicMaterial({color:0xe8b84b,transparent:true,opacity:0.06})
+      );
+      globe.position.set(3.2,-1.2,-3.5);
+      bgGrp.add(globe);
+
+      /* Drifting Telemetry Particles */
+      const PCOUNT=70,pPos=new Float32Array(PCOUNT*3);
+      for(let i=0;i<PCOUNT;i++){
+        pPos[i*3]=(Math.random()-0.5)*18;
+        pPos[i*3+1]=(Math.random()-0.5)*11;
+        pPos[i*3+2]=(Math.random()-0.5)*8-2;
+      }
+      const pGeo=new THREE.BufferGeometry();
+      pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+      const pts=new THREE.Points(
+        pGeo,
+        new THREE.PointsMaterial({color:0xe8b84b,size:0.065,transparent:true,opacity:0.32})
+      );
+      bgGrp.add(pts);
+
+      const resizeBg=()=>{
+        bgRen.setSize(innerWidth,innerHeight,false);
+        bgCam.aspect=innerWidth/Math.max(1,innerHeight);
+        bgCam.updateProjectionMatrix();
+      };
+      resizeBg();
+      addEventListener('resize',resizeBg);
+
+      let bgLast=performance.now();
+      const renderBg=now=>{
+        const dt=Math.min(0.05,(now-bgLast)/1000);bgLast=now;
+        if(!document.hidden){
+          globe.rotation.y+=dt*0.045;
+          globe.rotation.x=0.25+scrollRatio*0.45;
+          pts.rotation.y-=dt*0.02;
+          bgGrp.position.y=scrollRatio*1.8;
+          bgRen.render(bgScene,bgCam);
+        }
+        requestAnimationFrame(renderBg);
+      };
+      requestAnimationFrame(renderBg);
+    }
+  })();
+})();
+</script>
+</body>
+</html>
